@@ -59,6 +59,7 @@ PURL_TYPE_CATEGORIES = {
     "golang": "go",
     "hackage": "haskell",
     "hex": "erlang",
+    "huggingface": "ai_models",
     "julia": "julia",
     "maven": "jvm",
     "npm": "javascript",

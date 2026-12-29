@@ -355,6 +355,78 @@
       "query": "\"registries\" filename:registries.json",
       "extractor": "swift-registries-json",
       "max_results": 20
+    },
+    {
+      "id": "apk-repositories",
+      "ecosystem": "linux_packages",
+      "query": "\"alpinelinux.org\" filename:repositories",
+      "extractor": "apk-repositories",
+      "max_results": 20
+    },
+    {
+      "id": "apt-dockerfile-sources",
+      "ecosystem": "linux_packages",
+      "query": "\"deb [\" \"signed-by\" filename:Dockerfile",
+      "extractor": "apt-sources",
+      "max_results": 20
+    },
+    {
+      "id": "apt-sources-deb822",
+      "ecosystem": "linux_packages",
+      "query": "\"URIs:\" extension:sources",
+      "extractor": "apt-sources",
+      "max_results": 20
+    },
+    {
+      "id": "apt-sources-list",
+      "ecosystem": "linux_packages",
+      "query": "\"deb http\" filename:sources.list",
+      "extractor": "apt-sources",
+      "max_results": 20
+    },
+    {
+      "id": "pacman-mirrorlist",
+      "ecosystem": "linux_packages",
+      "query": "\"Server =\" filename:mirrorlist",
+      "extractor": "pacman-mirrorlist",
+      "max_results": 20
+    },
+    {
+      "id": "yum-repo-baseurl",
+      "ecosystem": "linux_packages",
+      "query": "\"baseurl=\" extension:repo",
+      "extractor": "yum-repo",
+      "max_results": 20
+    },
+    {
+      "id": "hf-endpoint",
+      "ecosystem": "ai_models",
+      "query": "\"HF_ENDPOINT=\"",
+      "extractor": "environment-assignment",
+      "keys": [
+        "HF_ENDPOINT"
+      ],
+      "max_results": 20
+    },
+    {
+      "id": "hf-endpoint-dotenv",
+      "ecosystem": "ai_models",
+      "query": "\"HF_ENDPOINT\" filename:.env",
+      "extractor": "environment-assignment",
+      "keys": [
+        "HF_ENDPOINT"
+      ],
+      "max_results": 20
+    },
+    {
+      "id": "hf-endpoint-compose",
+      "ecosystem": "ai_models",
+      "query": "\"HF_ENDPOINT\" filename:docker-compose.yml",
+      "extractor": "environment-assignment",
+      "keys": [
+        "HF_ENDPOINT"
+      ],
+      "max_results": 20
     }
   ]
 }

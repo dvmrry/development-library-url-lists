@@ -82,6 +82,21 @@
       "filename": "containers.txt"
     },
     {
+      "id": "linux_packages",
+      "title": "Linux distribution and vendor package repositories",
+      "filename": "linux-packages.txt"
+    },
+    {
+      "id": "linux_mirrors",
+      "title": "Linux distribution mirrors",
+      "filename": "linux-mirrors.txt"
+    },
+    {
+      "id": "ai_models",
+      "title": "AI model hubs, mirrors, and weight downloads",
+      "filename": "ai-models.txt"
+    },
+    {
       "id": "multi_ecosystem",
       "title": "Multi-ecosystem hosted registries",
       "filename": "multi-ecosystem.txt"

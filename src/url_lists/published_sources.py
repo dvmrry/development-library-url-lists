@@ -5,10 +5,13 @@ from __future__ import annotations
 import csv
 from dataclasses import dataclass
 import hashlib
+from html.parser import HTMLParser
 import io
 import json
 import os
+import re
 import sys
+import xml.etree.ElementTree as ElementTree
 from typing import Any, Callable, Iterable
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlsplit, urlunsplit
@@ -20,13 +23,26 @@ from .normalize import TargetError, normalize_target
 MAX_SOURCE_BYTES = 2_000_000
 PUBLISHED_SOURCE_HOSTS = frozenset(
     {
+        "api.gentoo.org",
+        "archlinux.org",
         "cran.r-project.org",
+        "launchpad.net",
+        "mirror-master.debian.org",
+        "mirrors.almalinux.org",
+        "mirrors.alpinelinux.org",
+        "mirrors.centos.org",
         "mirrors.cernet.edu.cn",
+        "mirrors.fedoraproject.org",
+        "mirrors.opensuse.org",
+        "mirrors.rockylinux.org",
         "packages.ecosyste.ms",
+        "raw.githubusercontent.com",
     }
 )
 ECOSYSTEM_CATEGORIES = {
     "actions": "multi_ecosystem",
+    "adelie": "linux_packages",
+    "alpine": "linux_packages",
     "bazel": "multi_ecosystem",
     "bioconductor": "r",
     "bower": "javascript",
@@ -40,23 +56,29 @@ ECOSYSTEM_CATEGORIES = {
     "cpan": "multi_ecosystem",
     "cran": "r",
     "ctan": "multi_ecosystem",
+    "debian": "linux_packages",
     "deno": "javascript",
     "docker": "containers",
     "elm": "multi_ecosystem",
     "gem": "ruby",
+    "gentoo": "linux_packages",
     "githubactions": "multi_ecosystem",
     "golang": "go",
+    "guix": "linux_packages",
     "hackage": "haskell",
     "helm": "containers",
     "hex": "erlang",
+    "huggingface": "ai_models",
     "julia": "julia",
     "lean": "multi_ecosystem",
     "maven": "jvm",
     "melpa": "multi_ecosystem",
+    "nix": "linux_packages",
     "npm": "javascript",
     "nuget": "dotnet",
     "openvsx": "multi_ecosystem",
     "packagist": "php",
+    "postmarketos": "linux_packages",
     "pub": "dart",
     "puppet": "multi_ecosystem",
     "pypi": "python",
@@ -65,6 +87,7 @@ ECOSYSTEM_CATEGORIES = {
     "spack": "multi_ecosystem",
     "swift": "swift",
     "terraform": "multi_ecosystem",
+    "ubuntu": "linux_packages",
     "vcpkg": "cpp",
 }
 
@@ -73,6 +96,40 @@ ECOSYSTEMS_URL = (
 )
 MIRRORZ_URL = "https://mirrors.cernet.edu.cn/api/scoring"
 CRAN_URL = "https://cran.r-project.org/CRAN_mirrors.csv"
+
+# Official distribution mirror directories. Each one is maintained by the
+# distribution itself, so a listed host is a working mirror by definition.
+ALMALINUX_URL = "https://mirrors.almalinux.org/"
+ALPINE_URL = "https://mirrors.alpinelinux.org/mirrors.txt"
+ARCH_URL = "https://archlinux.org/mirrors/status/json/"
+CENTOS_URL = (
+    "https://mirrors.centos.org/mirrorlist"
+    "?repo=centos-baseos-10-stream&arch=x86_64&country=global"
+)
+DEBIAN_URL = "https://mirror-master.debian.org/status/Mirrors.masterlist"
+EPEL_URL = (
+    "https://mirrors.fedoraproject.org/mirrorlist"
+    "?repo=epel-9&arch=x86_64&country=global"
+)
+FEDORA_URL = (
+    "https://mirrors.fedoraproject.org/mirrorlist"
+    "?repo=rawhide&arch=x86_64&country=global"
+)
+GENTOO_URL = "https://api.gentoo.org/mirrors/distfiles.xml"
+OPENSUSE_URL = "https://mirrors.opensuse.org/"
+ROCKY_URL = (
+    "https://mirrors.rockylinux.org/mirrorlist"
+    "?arch=x86_64&repo=BaseOS-9&country=global"
+)
+UBUNTU_URL = "https://launchpad.net/ubuntu/+archivemirrors-rss"
+VOID_URL = "https://raw.githubusercontent.com/void-linux/xmirror/master/mirrors.yaml"
+_LINE_FEEDS = {
+    "alpine": ALPINE_URL,
+    "centos": CENTOS_URL,
+    "epel": EPEL_URL,
+    "fedora": FEDORA_URL,
+    "rocky": ROCKY_URL,
+}
 
 
 class PublishedSourceError(RuntimeError):
@@ -324,6 +381,181 @@ def parse_cran_mirrors(text: str) -> list[dict[str, str]]:
     return _deduplicate(observations)
 
 
+def _linux_mirrors(
+    urls: Iterable[Any],
+    *,
+    distribution: str,
+    source: str,
+    extractor: str,
+) -> list[dict[str, str]]:
+    """Turn a distribution's own mirror URLs into official observations."""
+
+    return _deduplicate(
+        _observation(
+            url,
+            category="linux_mirrors",
+            source=source,
+            source_role="official",
+            repository=f"{distribution}/official-mirrors",
+            extractor=extractor,
+            query_id=f"{distribution}-official-mirrors",
+            source_path=url,
+            source_ecosystem=distribution,
+        )
+        for url in urls
+        if isinstance(url, str) and url.startswith(("https://", "http://"))
+    )
+
+
+def parse_mirror_url_lines(
+    text: str, *, distribution: str, source: str
+) -> list[dict[str, str]]:
+    """Read one URL per line, as Alpine and MirrorManager mirrorlists publish."""
+
+    return _linux_mirrors(
+        (line.strip() for line in text.splitlines()),
+        distribution=distribution,
+        source=source,
+        extractor="mirror-url-lines",
+    )
+
+
+def parse_arch_mirrors(payload: Any) -> list[dict[str, str]]:
+    rows = payload.get("urls") if isinstance(payload, dict) else None
+    if not isinstance(rows, list):
+        raise PublishedSourceError("Arch mirror status has an unexpected shape")
+
+    def healthy(row: Any) -> bool:
+        if not isinstance(row, dict) or row.get("active") is not True:
+            return False
+        completion, score = row.get("completion_pct"), row.get("score")
+        return (
+            type(completion) in {int, float}
+            and completion >= 0.9
+            and type(score) in {int, float}
+        )
+
+    return _linux_mirrors(
+        (row.get("url") for row in rows if healthy(row)),
+        distribution="arch",
+        source=ARCH_URL,
+        extractor="arch-mirror-status-json",
+    )
+
+
+def parse_debian_masterlist(text: str) -> list[dict[str, str]]:
+    urls = []
+    for paragraph in text.replace("\r\n", "\n").split("\n\n"):
+        fields: dict[str, str] = {}
+        for line in paragraph.splitlines():
+            key, separator, value = line.partition(":")
+            if separator:
+                fields[key.strip().lower()] = value.strip()
+        site = fields.get("site")
+        if not site:
+            continue
+        for key, path in sorted(fields.items()):
+            if path and key.endswith(("-http", "-https")):
+                scheme = key.rsplit("-", 1)[-1]
+                urls.append(f"{scheme}://{site}/{path.lstrip('/')}")
+    return _linux_mirrors(
+        urls,
+        distribution="debian",
+        source=DEBIAN_URL,
+        extractor="debian-masterlist",
+    )
+
+
+def _parse_xml(text: str, name: str) -> ElementTree.Element:
+    if "<!ENTITY" in text.upper():
+        raise PublishedSourceError(f"{name} XML declares entities")
+    try:
+        return ElementTree.fromstring(text)
+    except (ElementTree.ParseError, RecursionError, ValueError) as error:
+        raise PublishedSourceError(f"{name} returned invalid XML") from error
+
+
+def parse_ubuntu_mirrors(text: str) -> list[dict[str, str]]:
+    return _linux_mirrors(
+        (
+            (item.findtext("link") or "").strip()
+            for item in _parse_xml(text, "Ubuntu").iter("item")
+        ),
+        distribution="ubuntu",
+        source=UBUNTU_URL,
+        extractor="launchpad-mirrors-rss",
+    )
+
+
+def parse_gentoo_mirrors(text: str) -> list[dict[str, str]]:
+    return _linux_mirrors(
+        ((uri.text or "").strip() for uri in _parse_xml(text, "Gentoo").iter("uri")),
+        distribution="gentoo",
+        source=GENTOO_URL,
+        extractor="gentoo-distfiles-xml",
+    )
+
+
+def parse_void_mirrors(text: str) -> list[dict[str, str]]:
+    """Read enabled base URLs without depending on a YAML library."""
+
+    urls = []
+    for record in re.split(r"(?m)^- ", text):
+        match = re.search(r"(?m)^\s*base_url:\s*[\"']?(?P<url>https?://[^\s\"']+)", record)
+        if match and not re.search(r"(?m)^\s*enabled:\s*false\s*$", record):
+            urls.append(match.group("url"))
+    return _linux_mirrors(
+        urls,
+        distribution="void",
+        source=VOID_URL,
+        extractor="void-mirrors-yaml",
+    )
+
+
+class _TableLinkParser(HTMLParser):
+    """Collect absolute links inside table cells, ignoring page chrome."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.depth = 0
+        self.links: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "table":
+            self.depth += 1
+        elif tag == "a" and self.depth:
+            href = dict(attrs).get("href")
+            if href:
+                self.links.append(href.strip())
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "table" and self.depth:
+            self.depth -= 1
+
+
+def parse_mirror_table(
+    text: str, *, distribution: str, source: str, own_domain: str
+) -> list[dict[str, str]]:
+    """Read a distribution's HTML mirror table, skipping its own site links."""
+
+    parser = _TableLinkParser()
+    parser.feed(text)
+    urls = []
+    for link in parser.links:
+        try:
+            hostname = urlsplit(link).hostname or ""
+        except ValueError:
+            continue
+        if hostname != own_domain and not hostname.endswith(f".{own_domain}"):
+            urls.append(link)
+    return _linux_mirrors(
+        urls,
+        distribution=distribution,
+        source=source,
+        extractor="mirror-html-table",
+    )
+
+
 def _collect_json_source(
     url: str,
     parser: Callable[..., list[dict[str, str]]],
@@ -365,6 +597,57 @@ def _collect_ecosystems(
     return _deduplicate(observations)
 
 
+def _linux_collectors(
+    fetch: Callable[[str], bytes],
+) -> list[tuple[str, str, int, Callable[[], list[dict[str, str]]]]]:
+    """Describe each distribution feed and the fewest records it should hold."""
+
+    def lines(distribution: str) -> Callable[..., list[dict[str, str]]]:
+        source = _LINE_FEEDS[distribution]
+        return lambda text: parse_mirror_url_lines(
+            text, distribution=distribution, source=source
+        )
+
+    def table(distribution: str, source: str, domain: str):
+        return lambda text: parse_mirror_table(
+            text, distribution=distribution, source=source, own_domain=domain
+        )
+
+    text_feeds = (
+        ("almalinux", ALMALINUX_URL, 100, table("almalinux", ALMALINUX_URL, "almalinux.org")),
+        ("alpine", ALPINE_URL, 20, lines("alpine")),
+        ("centos", CENTOS_URL, 20, lines("centos")),
+        ("debian", DEBIAN_URL, 100, parse_debian_masterlist),
+        ("epel", EPEL_URL, 50, lines("epel")),
+        ("fedora", FEDORA_URL, 30, lines("fedora")),
+        ("gentoo", GENTOO_URL, 20, parse_gentoo_mirrors),
+        ("opensuse", OPENSUSE_URL, 30, table("opensuse", OPENSUSE_URL, "opensuse.org")),
+        ("rocky", ROCKY_URL, 50, lines("rocky")),
+        ("ubuntu", UBUNTU_URL, 200, parse_ubuntu_mirrors),
+        ("void", VOID_URL, 5, parse_void_mirrors),
+    )
+    collectors = [
+        (
+            f"{name} mirrors",
+            f"{name}-official-mirrors",
+            minimum,
+            lambda url=url, parser=parser: _collect_text_source(
+                url, parser, fetch=fetch
+            ),
+        )
+        for name, url, minimum, parser in text_feeds
+    ]
+    collectors.append(
+        (
+            "arch mirrors",
+            "arch-official-mirrors",
+            100,
+            lambda: _collect_json_source(ARCH_URL, parse_arch_mirrors, fetch=fetch),
+        )
+    )
+    return collectors
+
+
 def collect_published_sources(
     *,
     fetch: Callable[[str], bytes] = _fetch_bytes,
@@ -396,6 +679,7 @@ def collect_published_sources(
             20,
             lambda: _collect_text_source(CRAN_URL, parse_cran_mirrors, fetch=fetch),
         ),
+        *_linux_collectors(fetch),
     )
     observations: list[dict[str, str]] = []
     failures: list[str] = []

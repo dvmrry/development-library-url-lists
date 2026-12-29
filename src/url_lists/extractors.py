@@ -689,9 +689,52 @@ def _extract_msbuild_restore_sources(text: str, _: tuple[str, ...]) -> list[str]
     return _unique(urls)
 
 
+def _extract_apt_sources(text: str, _: tuple[str, ...]) -> list[str]:
+    """Read one-line ``deb`` entries and deb822 ``URIs`` fields.
+
+    One-line entries are matched anywhere in a line because Dockerfiles and
+    setup scripts write them with ``echo``; the ``deb`` keyword and its
+    optional bracketed options must still precede the URL directly.
+    """
+
+    entry = re.compile(
+        r"\bdeb(?:-src)?\s+(?:\[[^\]]*\]\s*)?(?P<value>https?://\S+)", re.IGNORECASE
+    )
+    field = re.compile(r"^\s*URIs\s*:\s*(?P<value>.+)$", re.IGNORECASE)
+    urls: list[str] = []
+    for line in _active_lines(text):
+        for match in entry.finditer(line):
+            urls.extend(extract_urls(match.group("value")))
+        match = field.match(line)
+        if match:
+            urls.extend(extract_urls(match.group("value")))
+    return _unique(urls)
+
+
+def _extract_yum_repo(text: str, _: tuple[str, ...]) -> list[str]:
+    """Read repository locations from yum, dnf, and zypper ``.repo`` files."""
+
+    pattern = re.compile(
+        r"^\s*(?:baseurl|mirrorlist|metalink)\s*=\s*(?P<value>.+)$", re.IGNORECASE
+    )
+    return _urls_from_assignment_lines(text, pattern)
+
+
+def _extract_pacman_mirrorlist(text: str, _: tuple[str, ...]) -> list[str]:
+    pattern = re.compile(r"^\s*Server\s*=\s*(?P<value>.+)$", re.IGNORECASE)
+    return _urls_from_assignment_lines(text, pattern)
+
+
+def _extract_apk_repositories(text: str, _: tuple[str, ...]) -> list[str]:
+    pattern = re.compile(r"^\s*(?:@\S+\s+)?(?P<value>https?://\S+)\s*$")
+    return _urls_from_assignment_lines(text, pattern)
+
+
 Extractor = Callable[[str, tuple[str, ...]], list[str]]
 
 _EXTRACTORS: dict[str, Extractor] = {
+    "apk-repositories": _extract_apk_repositories,
+    "apt-sources": _extract_apt_sources,
     "bunfig-toml": _extract_bunfig,
     "cargo-toml": _extract_cargo,
     "composer-json": _extract_composer,
@@ -707,6 +750,7 @@ _EXTRACTORS: dict[str, Extractor] = {
     "npmrc": _extract_npmrc,
     "nuget-xml": _extract_nuget,
     "package-json-registry": _extract_package_json_registry,
+    "pacman-mirrorlist": _extract_pacman_mirrorlist,
     "paket-dependencies": _extract_paket,
     "pip-config": _extract_pip_config,
     "pip-requirements": _extract_pip_requirements,
@@ -719,6 +763,7 @@ _EXTRACTORS: dict[str, Extractor] = {
     "uv-toml": _extract_uv_toml,
     "yarnrc-v1": _extract_yarnrc_v1,
     "yarnrc-yaml": _extract_yarnrc,
+    "yum-repo": _extract_yum_repo,
 }
 
 # Derived, never hand-maintained: a name validation accepts but dispatch does
