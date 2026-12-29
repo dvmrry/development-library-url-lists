@@ -21,13 +21,20 @@ def main() -> int:
         action="store_true",
         help="query trusted free sources before rendering",
     )
+    parser.add_argument(
+        "--skip-code-search",
+        action="store_true",
+        help="with --network, refresh only the published catalogs",
+    )
     arguments = parser.parse_args()
 
     additions = 0
     if arguments.network:
         metrics = {}
         try:
-            additions = run_network_discovery(ROOT, metrics=metrics)
+            additions = run_network_discovery(
+                ROOT, metrics=metrics, code_search=not arguments.skip_code_search
+            )
         except DiscoveryError as error:
             print(f"Discovery failed: {error}", file=sys.stderr)
             return 1

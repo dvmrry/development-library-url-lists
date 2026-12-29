@@ -10,13 +10,18 @@ on:
         required: false
         default: false
         type: boolean
+      skip_code_search:
+        description: Refresh only the published registry and mirror directories
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
   pull-requests: write
 
 concurrency:
-  group: url-list-discovery
+  group: url-list-discovery-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -85,7 +90,7 @@ jobs:
       - name: Discover candidates and render outputs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/update.py --network
+        run: python scripts/update.py --network ${{ inputs.skip_code_search && '--skip-code-search' || '' }}
 
       - name: Report approved hosts missing from DNS
         run: python scripts/check_hosts.py
@@ -128,6 +133,9 @@ jobs:
         run: |
           echo "Manual runs outside the default branch never touch the automation pull request."
           python scripts/show_candidates.py --category linux_mirrors --category linux_packages --category ai_models
+          echo "::group::Mirrors that qualify for bulk promotion"
+          python scripts/promote_mirrors.py --check-dns
+          echo "::endgroup::"
 
       - name: Open or update discovery pull request
         if: github.ref_name == github.event.repository.default_branch

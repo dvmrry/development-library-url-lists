@@ -2,6 +2,52 @@
   "entries": [
     {
       "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://github.com/civitai/civitai/blob/02909c9cec250ad74661913f318a7abc3edfc4be/scripts/local-dev/gen_seed.ts"
+      ],
+      "kind": "artifact-cdn",
+      "match": "suffix",
+      "reviews": [
+        {
+          "categories": [
+            "ai_models"
+          ],
+          "note": "Civitai's storage account; the hash makes this suffix Civitai's alone.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "approved",
+      "target": ".5ac0637cfd0766c97916cefa3764fbdf.r2.cloudflarestorage.com"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://github.com/AutoArk/TinyEngram/blob/317f23832aa8f8e382a0916ec469e81ba12b6dff/train/train_poison.sh",
+        "https://github.com/qualcomm/qai-appbuilder/blob/52472a04ac37de4d566d7af4cc2c7ab4803ce0a5/tools/launcher/README.md"
+      ],
+      "kind": "model-hub",
+      "match": "exact",
+      "status": "approved",
+      "target": "ai.gitee.com"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://zachthinking.github.io/posts/huggingface-mirror/"
+      ],
+      "kind": "mirror",
+      "match": "exact",
+      "status": "approved",
+      "target": "aifasthub.com"
+    },
+    {
+      "categories": [
         "dotnet",
         "multi_ecosystem"
       ],
@@ -12,6 +58,18 @@
       "match": "exact",
       "status": "approved",
       "target": "api.myget.org"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://docs.cloudera.com/machine-learning/1.5.5/model-hub/topics/ml-model-hub-air-gap-installation.html"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "api.ngc.nvidia.com"
     },
     {
       "categories": [
@@ -27,6 +85,358 @@
     },
     {
       "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://snapcraft.io/docs/reference/administration/network-requirements/index.html"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "api.snapcraft.io"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/BerriAI/litellm/blob/3eab5fea2911a63d251f7d9a59fdee2661df22b0/litellm/deploy/docker/README.md"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "apk.cgr.dev"
+    },
+    {
+      "categories": [
+        "jvm",
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.aws.amazon.com/corretto/latest/corretto-21-ug/generic-linux-install.html"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "apk.corretto.aws"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://help.puppet.com/osp/8.11/Content/PuppetCore/enable_the_puppet_platform_repository.htm"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "apt-puppetcore.puppet.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.armbian.com/status/package-repository/"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "apt.armbian.com"
+    },
+    {
+      "categories": [
+        "jvm",
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.aws.amazon.com/corretto/latest/corretto-21-ug/generic-linux-install.html"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "apt.corretto.aws"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.datadoghq.com/agent/configuration/network/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "apt.datadoghq.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://grafana.com/docs/grafana/latest/setup-grafana/installation/debian/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "apt.grafana.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://apt.llvm.org/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "apt.llvm.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/pop-os/pop/blob/6fe250f318fe7b77000ddca1fd77cca750b3ce25/README.md"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "apt.pop-os.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.postgresql.org/download/linux/ubuntu/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "apt.postgresql.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://apt.puppet.com/README.txt"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "apt.puppet.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://developer.hashicorp.com/terraform/install",
+        "https://www.hashicorp.com/en/official-packaging-guide"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "apt.releases.hashicorp.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.intel.com/content/www/us/en/docs/oneapi-toolkit/installation-guide-linux/latest/install-oneapi-toolkit-with-apt.html"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "apt.repos.intel.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/systemd/mkosi/main/mkosi/distribution/arch.py"
+      ],
+      "kind": "archive",
+      "match": "exact",
+      "status": "approved",
+      "target": "archive.archlinux.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/tensorchord/envd/blob/55b74e81633c8b4cc58f2261d0d37d446432faa4/envd/api/v0/config.py"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "archive.canonical.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.debian.org/distrib/archive"
+      ],
+      "kind": "archive",
+      "match": "exact",
+      "status": "approved",
+      "target": "archive.debian.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.devuan.org/os/packages"
+      ],
+      "kind": "archive",
+      "match": "exact",
+      "status": "approved",
+      "target": "archive.devuan.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://http.kali.org/"
+      ],
+      "kind": "archive",
+      "match": "exact",
+      "status": "approved",
+      "target": "archive.kali.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://mariadb.org/archive-mariadb-org-is-for-history-not-for-production/"
+      ],
+      "kind": "archive",
+      "match": "exact",
+      "status": "approved",
+      "target": "archive.mariadb.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.raspberrypi.com/documentation/computers/os.html"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "archive.raspberrypi.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.raspberrypi.com/documentation/computers/os.html"
+      ],
+      "kind": "canonical-alias",
+      "match": "exact",
+      "status": "approved",
+      "target": "archive.raspberrypi.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.raspbian.org/RaspbianMirrors"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "archive.raspbian.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/systemd/mkosi/main/mkosi/distribution/ubuntu.py",
+        "https://ubuntu.com/server/docs/how-to/software/package-management/"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "archive.ubuntu.com"
+    },
+    {
+      "categories": [
+        "linux_mirrors",
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://launchpad.net/ubuntu/+archivemirrors"
+      ],
+      "kind": "canonical-mirror",
+      "match": "suffix",
+      "reviews": [
+        {
+          "categories": [
+            "linux_mirrors",
+            "linux_packages"
+          ],
+          "note": "Official country and cloud-region mirrors, such as us.archive.ubuntu.com; the parent name serves nothing else.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "approved",
+      "target": ".archive.ubuntu.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/netdata/netdata/blob/4cb5fa8655b26e8c953f986f4624e2c9cf8f7db9/packaging/installer/kickstart.sh"
+      ],
+      "kind": "archive",
+      "match": "exact",
+      "status": "approved",
+      "target": "archives.fedoraproject.org"
+    },
+    {
+      "categories": [
+        "jvm",
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.elastic.co/guide/en/elasticsearch/reference/current/rpm.html"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "artifacts.elastic.co"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.opensearch.org/docs/2.1/install-and-configure/install-opensearch/rpm/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "artifacts.opensearch.org"
+    },
+    {
+      "categories": [
         "php"
       ],
       "evidence": [
@@ -36,6 +446,18 @@
       "match": "exact",
       "status": "approved",
       "target": "asset-packagist.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://aur.archlinux.org/"
+      ],
+      "kind": "community-registry",
+      "match": "exact",
+      "status": "approved",
+      "target": "aur.archlinux.org"
     },
     {
       "categories": [
@@ -63,6 +485,30 @@
     },
     {
       "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://guix.gnu.org/manual/en/html_node/Substitute-Server-Authorization.html"
+      ],
+      "kind": "canonical-mirror",
+      "match": "exact",
+      "status": "approved",
+      "target": "bordeaux.guix.gnu.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/systemd/mkosi/main/mkosi/distribution/centos.py"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "buildlogs.centos.org"
+    },
+    {
+      "categories": [
         "erlang"
       ],
       "evidence": [
@@ -72,6 +518,112 @@
       "match": "exact",
       "status": "approved",
       "target": "builds.hex.pm"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://nix.dev/manual/nix/latest/command-ref/conf-file.html"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "cache.nixos.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.cachix.org/faq"
+      ],
+      "kind": "hosted-registry-provider",
+      "match": "suffix",
+      "reviews": [
+        {
+          "categories": [
+            "linux_packages"
+          ],
+          "note": "Each customer cache is a tenant subdomain; the provider's own site and docs sit under the same suffix.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "approved",
+      "target": ".cachix.org"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://docs.nvidia.com/ngc/ngc-catalog-user-guide"
+      ],
+      "kind": "canonical-index",
+      "match": "exact",
+      "status": "approved",
+      "target": "catalog.ngc.nvidia.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.debian.org/CD/http-ftp/"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "cdimage.debian.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://cdimage.ubuntu.com/"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "cdimage.ubuntu.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/systemd/mkosi/main/mkosi/distribution/rhel_ubi.py"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "cdn-ubi.redhat.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/amazonlinux/container-images/blob/a3932af1e532aed65eb663940f68f4ba0b607a3b/README.md"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "cdn.amazonlinux.com"
+    },
+    {
+      "categories": [
+        "jvm",
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.azul.com/core/install/debian"
+      ],
+      "kind": "artifact-host",
+      "match": "exact",
+      "status": "approved",
+      "target": "cdn.azul.com"
     },
     {
       "categories": [
@@ -96,6 +648,30 @@
       "match": "exact",
       "status": "approved",
       "target": "cdn.jsdelivr.net"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://mirrors.opensuse.org/"
+      ],
+      "kind": "artifact-cdn",
+      "match": "exact",
+      "status": "approved",
+      "target": "cdn.opensuse.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://access.redhat.com/solutions/65300"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "cdn.redhat.com"
     },
     {
       "categories": [
@@ -147,6 +723,75 @@
     },
     {
       "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://nix.dev/manual/nix/latest/command-ref/conf-file.html"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "channels.nixos.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://access.redhat.com/solutions/65300"
+      ],
+      "kind": "canonical-mirror",
+      "match": "exact",
+      "status": "approved",
+      "target": "china.cdn.redhat.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://guix.gnu.org/manual/en/html_node/Substitute-Server-Authorization.html"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "ci.guix.gnu.org"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://github.com/civitai/civitai/blob/02909c9cec250ad74661913f318a7abc3edfc4be/docs/moderator-app/retool-exports/user-lookup-v2.md"
+      ],
+      "kind": "model-hub",
+      "match": "exact",
+      "status": "approved",
+      "target": "civitai.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/cli/cli/blob/trunk/docs/install_linux.md"
+      ],
+      "kind": "vendor-repository",
+      "match": "path",
+      "reviews": [
+        {
+          "categories": [
+            "linux_packages"
+          ],
+          "note": "The host is also the GitHub CLI website, so only the package path is listed.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "approved",
+      "target": "cli.github.com/packages"
+    },
+    {
+      "categories": [
         "jvm"
       ],
       "evidence": [
@@ -156,6 +801,18 @@
       "match": "exact",
       "status": "approved",
       "target": "clojars.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://cloud-images.ubuntu.com/"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "cloud-images.ubuntu.com"
     },
     {
       "categories": [
@@ -183,6 +840,30 @@
     },
     {
       "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/nginx/kubernetes-ingress/blob/f1832325e913ba8a79037a9ad638940811801dfc/build/scripts/f5-repo.sh"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "codecs.fedoraproject.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/systemd/mkosi/main/mkosi/distribution/centos.py"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "composes.stream.centos.org"
+    },
+    {
+      "categories": [
         "python"
       ],
       "evidence": [
@@ -192,6 +873,30 @@
       "match": "exact",
       "status": "approved",
       "target": "conda.anaconda.org"
+    },
+    {
+      "categories": [
+        "containers"
+      ],
+      "evidence": [
+        "https://container-registry.oracle.com/"
+      ],
+      "kind": "hosted-registry",
+      "match": "exact",
+      "status": "approved",
+      "target": "container-registry.oracle.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.pagure.org/copr.copr/user_documentation.html"
+      ],
+      "kind": "hosted-registry",
+      "match": "exact",
+      "status": "approved",
+      "target": "copr-be.cloud.fedoraproject.org"
     },
     {
       "categories": [
@@ -219,6 +924,137 @@
     },
     {
       "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://github.com/ollama/ollama/issues/3996"
+      ],
+      "kind": "artifact-cdn",
+      "match": "exact",
+      "reviews": [
+        {
+          "categories": [
+            "ai_models"
+          ],
+          "note": "Ollama's model layer storage; the account hash makes this exact name Ollama's alone.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "approved",
+      "target": "dd20bb891979d25aebc8bec07b2b3bbc.r2.cloudflarestorage.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://wiki.ubuntu.com/DebuggingProgramCrash"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "ddebs.ubuntu.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://deb.debian.org/",
+        "https://www.debian.org/mirror/list"
+      ],
+      "kind": "canonical-mirror",
+      "match": "exact",
+      "status": "approved",
+      "target": "deb.debian.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.devuan.org/os/packages"
+      ],
+      "kind": "canonical-mirror",
+      "match": "exact",
+      "status": "approved",
+      "target": "deb.devuan.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://mariadb.org/mirrorbits/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "deb.mariadb.org"
+    },
+    {
+      "categories": [
+        "javascript",
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/nodesource/distributions/blob/master/DEV_README.md"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "deb.nodesource.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.rabbitmq.com/docs/install-debian"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "deb1.rabbitmq.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.rabbitmq.com/docs/install-debian"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "deb2.rabbitmq.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/FreeRADIUS/freeradius-server/blob/7a0b5dd13c930b7d663f218150e6aeb87a6e46f4/scripts/docker/m4/common.deb.dbgsym.m4"
+      ],
+      "kind": "canonical-mirror",
+      "match": "exact",
+      "status": "approved",
+      "target": "debug.mirrors.debian.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/gatieme/LDD-LinuxDeviceDrivers/blob/7540c661c74916f038fc093b4b4d6484cee6d666/study/debug/tools/systemtap/01-install/README.md"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "debuginfo.centos.org"
+    },
+    {
+      "categories": [
         "javascript"
       ],
       "evidence": [
@@ -231,6 +1067,217 @@
     },
     {
       "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.nvidia.com/cuda/cuda-installation-guide-linux/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "developer.download.nvidia.com"
+    },
+    {
+      "categories": [
+        "containers"
+      ],
+      "evidence": [
+        "https://docs.docker.com/desktop/setup/allow-list/"
+      ],
+      "kind": "hosted-registry",
+      "match": "exact",
+      "status": "approved",
+      "target": "dhi.io"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/oils-for-unix/oils/blob/6485997dc4143be219c704a31b6d181c7c206932/regtest/gentoo.sh"
+      ],
+      "kind": "canonical-mirror",
+      "match": "exact",
+      "status": "approved",
+      "target": "distfiles.gentoo.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://wiki.alpinelinux.org/wiki/Repositories"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "dl-cdn.alpinelinux.org"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://github.com/facebookresearch/dinov2/blob/main/README.md"
+      ],
+      "kind": "artifact-cdn",
+      "match": "exact",
+      "status": "approved",
+      "target": "dl.fbaipublicfiles.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/systemd/mkosi/main/mkosi/distribution/fedora.py"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "dl.fedoraproject.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/ustclug/mirrorhelp/blob/d68f34b316ba3e74a475692067fda6e72bbd0bf8/docs/flathub.md"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "dl.flathub.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.google.com/linuxrepositories/"
+      ],
+      "kind": "vendor-repository",
+      "match": "path",
+      "reviews": [
+        {
+          "categories": [
+            "linux_packages"
+          ],
+          "note": "The host also serves other Google downloads, so only the Linux repository path is listed.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "approved",
+      "target": "dl.google.com/linux"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/"
+      ],
+      "kind": "artifact-host",
+      "match": "exact",
+      "status": "approved",
+      "target": "dl.k8s.io"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/rocky-linux/rocky-tools/blob/aaadc9b4bcca4fcaa1ee8f1dc16707e878054110/migrate2rocky/README.md"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "dl.rockylinux.org"
+    },
+    {
+      "categories": [
+        "javascript",
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://classic.yarnpkg.com/en/docs/install"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "dl.yarnpkg.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://mariadb.com/docs/server/server-management/install-and-upgrade-mariadb/installing-mariadb/binary-packages/mariadb-package-repository-setup-and-usage"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "dlm.mariadb.com"
+    },
+    {
+      "categories": [
+        "containers"
+      ],
+      "evidence": [
+        "https://docs.docker.com/desktop/setup/allow-list/"
+      ],
+      "kind": "artifact-cdn",
+      "match": "exact",
+      "reviews": [
+        {
+          "categories": [
+            "containers"
+          ],
+          "note": "Docker's documented blob host for personal and anonymous pulls; the account hash makes this exact name Docker's alone.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "approved",
+      "target": "docker-images-prod.6aa30f8b08e16409b46e0173d6de2f56.r2.cloudflarestorage.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.ceph.com/en/latest/install/get-packages/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "download.ceph.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/openshift/compliance-operator/blob/6715d79bc73c7e5cec8fe84454a1ac5ff72b83ca/images/openscap/Dockerfile"
+      ],
+      "kind": "hosted-registry",
+      "match": "exact",
+      "status": "approved",
+      "target": "download.copr.fedorainfracloud.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.docker.com/engine/install/ubuntu/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "download.docker.com"
+    },
+    {
+      "categories": [
         "jvm"
       ],
       "evidence": [
@@ -240,6 +1287,18 @@
       "match": "exact",
       "status": "approved",
       "target": "download.eclipse.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/rpm-software-management/dnf/blob/8b68b9c0a4b1a50d38bdc7dc681e7ecbb4cb5187/doc/api_base.rst"
+      ],
+      "kind": "canonical-mirror",
+      "match": "exact",
+      "status": "approved",
+      "target": "download.fedoraproject.org"
     },
     {
       "categories": [
@@ -256,6 +1315,68 @@
     },
     {
       "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://github.com/JoshuaChou2018/AutoBA/blob/a9f8f1244faf8b33cf1154150d612acf5026a4d9/src/codellama-main/README.md"
+      ],
+      "kind": "artifact-cdn",
+      "match": "exact",
+      "status": "approved",
+      "target": "download.llamameta.net"
+    },
+    {
+      "categories": [
+        "ai_models",
+        "python"
+      ],
+      "evidence": [
+        "https://github.com/open-mmlab/mmdetection/blob/main/configs/faster_rcnn/README.md"
+      ],
+      "kind": "artifact-cdn",
+      "match": "exact",
+      "status": "approved",
+      "target": "download.openmmlab.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://en.opensuse.org/Package_repositories"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "download.opensuse.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://yum.postgresql.org/news/aarch64-support-is-available/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "download.postgresql.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://pve.proxmox.com/wiki/Package_Repositories"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "download.proxmox.com"
+    },
+    {
+      "categories": [
+        "ai_models",
         "python"
       ],
       "evidence": [
@@ -270,12 +1391,131 @@
         "https://github.com/lavaman131/dinov2.cpp/blob/3d070782afc264b7d60aa5692c5b10cb79b9bd56/pyproject.toml",
         "https://github.com/lumina37/rotate-captcha-crack/blob/4a1c0b8792c9a658e74436066349cd340ca9de59/pyproject.toml",
         "https://github.com/masouduut94/volleyball_analytics/blob/c746a879552cc559748649012844342affc0d9c6/pyproject.toml",
+        "https://github.com/pytorch/vision/blob/main/torchvision/models/resnet.py",
         "https://github.com/wangwenho/HanziGen/blob/7ba30b735984aa04d1ba5a61ef4f9025aa55fc23/pyproject.toml"
       ],
       "kind": "canonical-index",
       "match": "exact",
       "status": "approved",
       "target": "download.pytorch.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/systemd/mkosi/main/mkosi/distribution/rocky.py"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "download.rockylinux.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://download1.rpmfusion.org/",
+        "https://mirrors.rpmfusion.org/mm/publiclist/"
+      ],
+      "kind": "community-registry",
+      "match": "exact",
+      "status": "approved",
+      "target": "download1.rpmfusion.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://mirrors.opensuse.org/"
+      ],
+      "kind": "artifact-cdn",
+      "match": "exact",
+      "status": "approved",
+      "target": "downloadcontent.opensuse.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://downloads.openwrt.org/"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "downloads.openwrt.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/elrepo/packages/master/elrepo-release/el9/elrepo.repo"
+      ],
+      "kind": "community-registry",
+      "match": "path",
+      "reviews": [
+        {
+          "categories": [
+            "linux_packages"
+          ],
+          "note": "elrepo.org is also the project website, so only the package path is listed.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "approved",
+      "target": "elrepo.org/linux"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://pve.proxmox.com/wiki/Package_Repositories"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "enterprise.proxmox.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/canonical/chisel/blob/main/README.md"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "esm.ubuntu.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.armbian.com/status/package-repository/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "external.armbian.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.mongodb.com/docs/kubernetes/current/tutorial/deploy-om-container-local-mode/"
+      ],
+      "kind": "artifact-host",
+      "match": "exact",
+      "status": "approved",
+      "target": "fastdl.mongodb.org"
     },
     {
       "categories": [
@@ -292,6 +1532,18 @@
     },
     {
       "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://docs.cloudera.com/machine-learning/1.5.5/model-hub/topics/ml-model-hub-air-gap-installation.html"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "files.ngc.nvidia.com"
+    },
+    {
+      "categories": [
         "python"
       ],
       "evidence": [
@@ -301,6 +1553,63 @@
       "match": "exact",
       "status": "approved",
       "target": "files.pythonhosted.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.flathub.org/docs/for-users/installation"
+      ],
+      "kind": "canonical-index",
+      "match": "path",
+      "reviews": [
+        {
+          "categories": [
+            "linux_packages"
+          ],
+          "note": "flathub.org is also the app store website, so only the repository path is listed.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "approved",
+      "target": "flathub.org/repo"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://formulae.brew.sh/docs/api/"
+      ],
+      "kind": "canonical-index",
+      "match": "exact",
+      "status": "approved",
+      "target": "formulae.brew.sh"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.debian.org/mirror/list"
+      ],
+      "kind": "canonical-mirror",
+      "match": "exact",
+      "status": "approved",
+      "target": "ftp.debian.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://ftp.postgresql.org/pub/repos/yum/"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "ftp.postgresql.org"
     },
     {
       "categories": [
@@ -325,6 +1634,18 @@
       "match": "exact",
       "status": "approved",
       "target": "gcr.io"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://helm.sh/docs/intro/install/"
+      ],
+      "kind": "artifact-host",
+      "match": "exact",
+      "status": "approved",
+      "target": "get.helm.sh"
     },
     {
       "categories": [
@@ -401,6 +1722,90 @@
     },
     {
       "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://github.com/AutoArk/TinyEngram/blob/317f23832aa8f8e382a0916ec469e81ba12b6dff/train/train_poison.sh",
+        "https://github.com/qualcomm/qai-appbuilder/blob/52472a04ac37de4d566d7af4cc2c7ab4803ce0a5/tools/launcher/README.md"
+      ],
+      "kind": "mirror",
+      "match": "exact",
+      "status": "approved",
+      "target": "hf-api.gitee.com"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://hf-cdn.sufy.com/"
+      ],
+      "kind": "mirror",
+      "match": "exact",
+      "status": "approved",
+      "target": "hf-cdn.sufy.com"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://hf-mirror.com/",
+        "https://zachthinking.github.io/posts/huggingface-mirror/"
+      ],
+      "kind": "mirror",
+      "match": "exact",
+      "status": "approved",
+      "target": "hf-mirror.com"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://huggingface.co/docs/hub/ollama"
+      ],
+      "kind": "canonical-alias",
+      "match": "exact",
+      "status": "approved",
+      "target": "hf.co"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://discuss.huggingface.co/t/how-to-get-a-list-of-all-huggingface-download-redirections-to-whitelist/30486",
+        "https://docs.cloudera.com/machine-learning/1.5.5/model-hub/topics/ml-model-hub-air-gap-installation.html"
+      ],
+      "kind": "artifact-cdn",
+      "match": "suffix",
+      "reviews": [
+        {
+          "categories": [
+            "ai_models"
+          ],
+          "note": "Covers the Xet, LFS, and regional CDN hosts, which Hugging Face renames and adds to. Demo apps on hf.space are not included.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "approved",
+      "target": ".hf.co"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://http.kali.org/"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "http.kali.org"
+    },
+    {
+      "categories": [
         "containers"
       ],
       "evidence": [
@@ -410,6 +1815,41 @@
       "match": "exact",
       "status": "approved",
       "target": "hub.docker.com"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://docs.cloudera.com/machine-learning/1.5.5/model-hub/topics/ml-model-hub-air-gap-installation.html",
+        "https://huggingface.co/docs/hub/models-downloading"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "reviews": [
+        {
+          "categories": [
+            "ai_models"
+          ],
+          "note": "The hub, its API, and HuggingChat share this host; there is no separate name for downloads alone.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "approved",
+      "target": "huggingface.co"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://discuss.huggingface.co/t/how-to-get-a-list-of-all-huggingface-download-redirections-to-whitelist/30486",
+        "https://docs.cloudera.com/machine-learning/1.5.5/model-hub/topics/ml-model-hub-air-gap-installation.html"
+      ],
+      "kind": "artifact-cdn",
+      "match": "suffix",
+      "status": "approved",
+      "target": ".huggingface.co"
     },
     {
       "categories": [
@@ -485,6 +1925,30 @@
     },
     {
       "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/AndronixApp/AndronixOrigin/blob/a909d3654b75464b72c595c8a2ad55e74013263c/docs/ports/kali.md"
+      ],
+      "kind": "artifact-cdn",
+      "match": "exact",
+      "status": "approved",
+      "target": "kali.download"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/systemd/mkosi/main/mkosi/distribution/fedora.py"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "kojipkgs.fedoraproject.org"
+    },
+    {
+      "categories": [
         "jvm"
       ],
       "evidence": [
@@ -492,7 +1956,16 @@
       ],
       "kind": "mirror",
       "match": "exact",
-      "status": "approved",
+      "reviews": [
+        {
+          "categories": [
+            "jvm"
+          ],
+          "note": "Host no longer exists in public DNS.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "retired",
       "target": "maven.163.com"
     },
     {
@@ -548,7 +2021,16 @@
       ],
       "kind": "canonical-alias",
       "match": "exact",
-      "status": "approved",
+      "reviews": [
+        {
+          "categories": [
+            "jvm"
+          ],
+          "note": "Host no longer exists in public DNS; Spring artifacts are on repo.spring.io.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "retired",
       "target": "maven.springframework.org"
     },
     {
@@ -565,6 +2047,42 @@
     },
     {
       "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/systemd/mkosi/main/mkosi/distribution/arch.py"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "mirror.archlinuxarm.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://vault.centos.org/"
+      ],
+      "kind": "archive",
+      "match": "exact",
+      "status": "approved",
+      "target": "mirror.centos.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://mariadb.org/mirrorbits/"
+      ],
+      "kind": "mirror-directory",
+      "match": "exact",
+      "status": "approved",
+      "target": "mirror.mariadb.org"
+    },
+    {
+      "categories": [
         "python"
       ],
       "evidence": [
@@ -574,6 +2092,44 @@
       "match": "exact",
       "status": "approved",
       "target": "mirror.nju.edu.cn"
+    },
+    {
+      "categories": [
+        "linux_mirrors",
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://geo.mirror.pkgbuild.com/",
+        "https://raw.githubusercontent.com/systemd/mkosi/main/mkosi/distribution/arch.py"
+      ],
+      "kind": "canonical-mirror",
+      "match": "suffix",
+      "status": "approved",
+      "target": ".mirror.pkgbuild.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/CMakeLists.txt"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "mirror.stream.centos.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.raspbian.org/RaspbianMirrors"
+      ],
+      "kind": "mirror-directory",
+      "match": "exact",
+      "status": "approved",
+      "target": "mirrordirector.raspbian.org"
     },
     {
       "categories": [
@@ -603,6 +2159,30 @@
     },
     {
       "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://wiki.almalinux.org/Mirrors.html"
+      ],
+      "kind": "mirror-directory",
+      "match": "exact",
+      "status": "approved",
+      "target": "mirrors.almalinux.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://mirrors.alpinelinux.org/"
+      ],
+      "kind": "mirror-directory",
+      "match": "exact",
+      "status": "approved",
+      "target": "mirrors.alpinelinux.org"
+    },
+    {
+      "categories": [
         "python"
       ],
       "evidence": [
@@ -618,6 +2198,18 @@
     },
     {
       "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/systemd/mkosi/main/mkosi/distribution/centos.py"
+      ],
+      "kind": "mirror-directory",
+      "match": "exact",
+      "status": "approved",
+      "target": "mirrors.centos.org"
+    },
+    {
+      "categories": [
         "jvm"
       ],
       "evidence": [
@@ -628,6 +2220,30 @@
       "match": "exact",
       "status": "approved",
       "target": "mirrors.cloud.tencent.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/elrepo/packages/master/elrepo-release/el9/elrepo.repo"
+      ],
+      "kind": "mirror-directory",
+      "match": "exact",
+      "status": "approved",
+      "target": "mirrors.elrepo.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/systemd/mkosi/main/mkosi/distribution/fedora.py"
+      ],
+      "kind": "mirror-directory",
+      "match": "exact",
+      "status": "approved",
+      "target": "mirrors.fedoraproject.org"
     },
     {
       "categories": [
@@ -645,6 +2261,18 @@
     },
     {
       "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://mirrors.opensuse.org/"
+      ],
+      "kind": "mirror-directory",
+      "match": "exact",
+      "status": "approved",
+      "target": "mirrors.opensuse.org"
+    },
+    {
+      "categories": [
         "python"
       ],
       "evidence": [
@@ -654,6 +2282,32 @@
       "match": "exact",
       "status": "approved",
       "target": "mirrors.pku.edu.cn"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.rockylinux.org/guides/mirror_management/add_mirror_manager/",
+        "https://raw.githubusercontent.com/systemd/mkosi/main/mkosi/distribution/rocky.py"
+      ],
+      "kind": "mirror-directory",
+      "match": "exact",
+      "status": "approved",
+      "target": "mirrors.rockylinux.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://download1.rpmfusion.org/",
+        "https://mirrors.rpmfusion.org/mm/publiclist/"
+      ],
+      "kind": "mirror-directory",
+      "match": "exact",
+      "status": "approved",
+      "target": "mirrors.rpmfusion.org"
     },
     {
       "categories": [
@@ -701,6 +2355,18 @@
     },
     {
       "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://launchpad.net/ubuntu/+archivemirrors"
+      ],
+      "kind": "mirror-directory",
+      "match": "exact",
+      "status": "approved",
+      "target": "mirrors.ubuntu.com"
+    },
+    {
+      "categories": [
         "haskell",
         "julia",
         "python"
@@ -721,6 +2387,88 @@
     },
     {
       "categories": [
+        "linux_mirrors"
+      ],
+      "evidence": [
+        "https://mirrors.rockylinux.org/mirrorlist?arch=x86_64&repo=BaseOS-9&country=global"
+      ],
+      "kind": "mirror",
+      "match": "suffix",
+      "reviews": [
+        {
+          "categories": [
+            "linux_mirrors"
+          ],
+          "note": "FCIX Micro Mirror fleet; every host under this suffix is a distribution mirror.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "approved",
+      "target": ".mm.fcix.net"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://modelers.cn/"
+      ],
+      "kind": "model-hub",
+      "match": "exact",
+      "status": "approved",
+      "target": "modelers.cn"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://github.com/mistralai/mistral-inference/blob/main/README.md"
+      ],
+      "kind": "artifact-cdn",
+      "match": "exact",
+      "status": "approved",
+      "target": "models.mistralcdn.com"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://github.com/snakers4/silero-models/blob/master/models.yml"
+      ],
+      "kind": "artifact-host",
+      "match": "exact",
+      "status": "approved",
+      "target": "models.silero.ai"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://www.modelscope.ai/"
+      ],
+      "kind": "model-hub",
+      "match": "suffix",
+      "status": "approved",
+      "target": ".modelscope.ai"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://github.com/mrhegit/hubdl",
+        "https://modelscope.cn/docs/models/download"
+      ],
+      "kind": "model-hub",
+      "match": "suffix",
+      "status": "approved",
+      "target": ".modelscope.cn"
+    },
+    {
+      "categories": [
         "dotnet",
         "multi_ecosystem"
       ],
@@ -733,6 +2481,27 @@
       "match": "suffix",
       "status": "approved",
       "target": ".myget.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://nginx.org/en/linux_packages.html"
+      ],
+      "kind": "vendor-repository",
+      "match": "path",
+      "reviews": [
+        {
+          "categories": [
+            "linux_packages"
+          ],
+          "note": "nginx.org is the project website, so only the package path is listed.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "approved",
+      "target": "nginx.org/packages"
     },
     {
       "categories": [
@@ -774,6 +2543,96 @@
     },
     {
       "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html"
+      ],
+      "kind": "vendor-repository",
+      "match": "path",
+      "reviews": [
+        {
+          "categories": [
+            "linux_packages"
+          ],
+          "note": "A shared GitHub Pages host, so only this project's package path is listed.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "approved",
+      "target": "nvidia.github.io/libnvidia-container"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://help.ubuntu.com/community/EOLUpgrades"
+      ],
+      "kind": "archive",
+      "match": "exact",
+      "status": "approved",
+      "target": "old-releases.ubuntu.com"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://ollama.com/library"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "reviews": [
+        {
+          "categories": [
+            "ai_models"
+          ],
+          "note": "Model library, installers, and Ollama's own website share this host.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "approved",
+      "target": "ollama.com"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://github.com/openai/whisper/blob/main/whisper/__init__.py"
+      ],
+      "kind": "artifact-cdn",
+      "match": "exact",
+      "status": "approved",
+      "target": "openaipublic.azureedge.net"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://github.com/openai/tiktoken/blob/79dc2c0533685b893616c78160b5d9e40876e724/tiktoken_ext/openai_public.py"
+      ],
+      "kind": "artifact-host",
+      "match": "exact",
+      "status": "approved",
+      "target": "openaipublic.blob.core.windows.net"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://github.com/open-mmlab/mmdetection/blob/main/configs/faster_rcnn/README.md"
+      ],
+      "kind": "model-hub",
+      "match": "suffix",
+      "status": "approved",
+      "target": ".openxlab.org.cn"
+    },
+    {
+      "categories": [
         "jvm"
       ],
       "evidence": [
@@ -804,6 +2663,7 @@
     },
     {
       "categories": [
+        "linux_packages",
         "multi_ecosystem"
       ],
       "evidence": [
@@ -828,6 +2688,93 @@
     },
     {
       "categories": [
+        "jvm",
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://adoptium.net/installation/linux/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "packages.adoptium.net"
+    },
+    {
+      "categories": [
+        "linux_packages",
+        "multi_ecosystem"
+      ],
+      "evidence": [
+        "https://docs.saltproject.io/salt/install-guide/en/latest/topics/install-by-operating-system/linux-deb.html"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "packages.broadcom.com"
+    },
+    {
+      "categories": [
+        "linux_packages",
+        "multi_ecosystem"
+      ],
+      "evidence": [
+        "https://buildkite.com/docs/package-registries/ecosystems/debian",
+        "https://helm.sh/docs/intro/install/"
+      ],
+      "kind": "hosted-registry-provider",
+      "match": "exact",
+      "reviews": [
+        {
+          "categories": [
+            "linux_packages",
+            "multi_ecosystem"
+          ],
+          "note": "Shared by every Buildkite Package Registries customer, including the Helm project's apt repository.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "approved",
+      "target": "packages.buildkite.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/chef/chef-web-docs/blob/main/content/packages.md"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "packages.chef.io"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.cloud.google.com/sdk/docs/install-sdk"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "packages.cloud.google.com"
+    },
+    {
+      "categories": [
+        "jvm",
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.confluent.io/platform/current/installation/installing_cp/deb-ubuntu.html"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "packages.confluent.io"
+    },
+    {
+      "categories": [
         "php"
       ],
       "evidence": [
@@ -837,6 +2784,116 @@
       "match": "exact",
       "status": "approved",
       "target": "packages.drupal.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.fluentbit.io/manual/installation/downloads/linux/ubuntu"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "packages.fluentbit.io"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.gitlab.com/install/package/ubuntu/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "packages.gitlab.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://icinga.com/docs/icinga-2/latest/doc/02-installation/01-Debian/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "packages.icinga.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/ustclug/mirrorhelp/blob/d68f34b316ba3e74a475692067fda6e72bbd0bf8/docs/linuxmint.md"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "packages.linuxmint.com"
+    },
+    {
+      "categories": [
+        "dotnet",
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://learn.microsoft.com/en-us/linux/packages"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "packages.microsoft.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.f5.com/nginx-agent/installation-upgrade/installation-oss/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "packages.nginx.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://redis.io/docs/latest/operate/oss_and_stack/install/install-stack/apt/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "packages.redis.io"
+    },
+    {
+      "categories": [
+        "linux_packages",
+        "php"
+      ],
+      "evidence": [
+        "https://packages.sury.org/php/README.txt"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "packages.sury.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/wolfi-dev/os/blob/main/README.md"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "packages.wolfi.dev"
     },
     {
       "categories": [
@@ -852,6 +2909,30 @@
     },
     {
       "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://github.com/PaddlePaddle/PaddleFormers/blob/1d9f300811a6b11e249240953a145701c6f8df7f/docs/en/processors.md"
+      ],
+      "kind": "artifact-host",
+      "match": "exact",
+      "status": "approved",
+      "target": "paddlenlp.bj.bcebos.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://pkg.cloudflare.com/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "pkg.cloudflare.com"
+    },
+    {
+      "categories": [
         "containers",
         "multi_ecosystem"
       ],
@@ -862,6 +2943,18 @@
       "match": "suffix",
       "status": "approved",
       "target": ".pkg.dev"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.jenkins.io/doc/book/installing/linux/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "pkg.jenkins.io"
     },
     {
       "categories": [
@@ -890,6 +2983,43 @@
     },
     {
       "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://kubernetes.io/blog/2023/08/15/pkgs-k8s-io-introduction/",
+        "https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "pkgs.k8s.io"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.f5.com/nginx/admin-guide/installing-nginx/installing-nginx-plus/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "pkgs.nginx.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://tailscale.com/kb/1031/install-linux"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "pkgs.tailscale.com"
+    },
+    {
+      "categories": [
         "jvm"
       ],
       "evidence": [
@@ -914,6 +3044,42 @@
     },
     {
       "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/systemd/mkosi/main/mkosi/distribution/ubuntu.py"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "ports.ubuntu.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://wiki.ubuntu.com/DebuggingProgramCrash"
+      ],
+      "kind": "hosted-registry",
+      "match": "exact",
+      "status": "approved",
+      "target": "ppa.launchpad.net"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/ilikenwf/apt-fast/blob/1f55b476b568f8589df8c040c2c1afd4a2384c4f/README.md"
+      ],
+      "kind": "hosted-registry",
+      "match": "exact",
+      "status": "approved",
+      "target": "ppa.launchpadcontent.net"
+    },
+    {
+      "categories": [
         "python"
       ],
       "evidence": [
@@ -923,6 +3089,18 @@
       "match": "exact",
       "status": "approved",
       "target": "prefix.dev"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/kubernetes/k8s.io/issues/5617"
+      ],
+      "kind": "artifact-cdn",
+      "match": "exact",
+      "status": "approved",
+      "target": "prod-cdn.packages.k8s.io"
     },
     {
       "categories": [
@@ -998,6 +3176,18 @@
     },
     {
       "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://github.com/PacktPublishing/Getting-Started-with-Google-BERT/blob/5d57e92efead57756cafdfcb287c6ec2537ad8f2/Chapter08/8.03."
+      ],
+      "kind": "artifact-host",
+      "match": "exact",
+      "status": "approved",
+      "target": "public.ukp.informatik.tu-darmstadt.de"
+    },
+    {
+      "categories": [
         "python"
       ],
       "evidence": [
@@ -1044,7 +3234,16 @@
       ],
       "kind": "canonical-index",
       "match": "exact",
-      "status": "approved",
+      "reviews": [
+        {
+          "categories": [
+            "python"
+          ],
+          "note": "Host no longer exists in public DNS; NVIDIA's index is pypi.nvidia.com.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "retired",
       "target": "pypi.ngc.nvidia.com"
     },
     {
@@ -1100,6 +3299,30 @@
       "match": "exact",
       "status": "approved",
       "target": "quay.io"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/RPi-Distro/pi-gen/blob/ef670ac8d460d683c25cebdfededcdf782d7ae92/stage0/00-configure-apt/files/raspbian.sources"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "raspbian.raspberrypi.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/pivpn/pivpn/blob/dc449dff210d96631d543dbeff6294e639d0a41b/auto_install/install.sh"
+      ],
+      "kind": "canonical-alias",
+      "match": "exact",
+      "status": "approved",
+      "target": "raspbian.raspberrypi.org"
     },
     {
       "categories": [
@@ -1176,6 +3399,30 @@
     },
     {
       "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://ollama.com/library"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "registry.ollama.ai"
+    },
+    {
+      "categories": [
+        "containers"
+      ],
+      "evidence": [
+        "https://registry.opensuse.org/"
+      ],
+      "kind": "hosted-registry",
+      "match": "exact",
+      "status": "approved",
+      "target": "registry.opensuse.org"
+    },
+    {
+      "categories": [
         "containers"
       ],
       "evidence": [
@@ -1185,6 +3432,18 @@
       "match": "exact",
       "status": "approved",
       "target": "registry.redhat.io"
+    },
+    {
+      "categories": [
+        "containers"
+      ],
+      "evidence": [
+        "https://registry.suse.com/"
+      ],
+      "kind": "hosted-registry",
+      "match": "exact",
+      "status": "approved",
+      "target": "registry.suse.com"
     },
     {
       "categories": [
@@ -1200,6 +3459,90 @@
     },
     {
       "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://developer.hashicorp.com/terraform/install"
+      ],
+      "kind": "artifact-host",
+      "match": "exact",
+      "status": "approved",
+      "target": "releases.hashicorp.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://releases.nixos.org/"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "releases.nixos.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://releases.ubuntu.com/"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "releases.ubuntu.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/void-linux/xmirror/master/mirrors.yaml"
+      ],
+      "kind": "canonical-mirror",
+      "match": "exact",
+      "status": "approved",
+      "target": "repo-de.voidlinux.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/void-linux/xmirror/master/mirrors.yaml"
+      ],
+      "kind": "canonical-mirror",
+      "match": "exact",
+      "status": "approved",
+      "target": "repo-default.voidlinux.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/void-linux/xmirror/master/mirrors.yaml"
+      ],
+      "kind": "canonical-mirror",
+      "match": "exact",
+      "status": "approved",
+      "target": "repo-fastly.voidlinux.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/void-linux/xmirror/master/mirrors.yaml"
+      ],
+      "kind": "canonical-mirror",
+      "match": "exact",
+      "status": "approved",
+      "target": "repo-fi.voidlinux.org"
+    },
+    {
+      "categories": [
         "jvm"
       ],
       "evidence": [
@@ -1209,6 +3552,18 @@
       "match": "exact",
       "status": "approved",
       "target": "repo.akka.io"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://wiki.almalinux.org/Mirrors.html"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "repo.almalinux.org"
     },
     {
       "categories": [
@@ -1286,6 +3641,42 @@
     },
     {
       "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.mongodb.com/docs/v7.0/tutorial/install-mongodb-enterprise-on-red-hat/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "repo.mongodb.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.mongodb.com/docs/v7.0/tutorial/install-mongodb-on-ubuntu/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "repo.mongodb.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://dev.mysql.com/doc/mysql-apt-repo-quick-guide/en/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "repo.mysql.com"
+    },
+    {
+      "categories": [
         "php"
       ],
       "evidence": [
@@ -1298,6 +3689,19 @@
     },
     {
       "categories": [
+        "linux_packages",
+        "python"
+      ],
+      "evidence": [
+        "https://rocm.docs.amd.com/projects/install-on-linux/en/latest/install/quick-start.html"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "repo.radeon.com"
+    },
+    {
+      "categories": [
         "jvm"
       ],
       "evidence": [
@@ -1305,7 +3709,16 @@
       ],
       "kind": "mirror",
       "match": "exact",
-      "status": "approved",
+      "reviews": [
+        {
+          "categories": [
+            "jvm"
+          ],
+          "note": "Host no longer exists in public DNS; Aliyun's public Maven mirror is maven.aliyun.com.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "retired",
       "target": "repo.rdc.aliyun.com"
     },
     {
@@ -1329,7 +3742,16 @@
       ],
       "kind": "canonical-alias",
       "match": "exact",
-      "status": "approved",
+      "reviews": [
+        {
+          "categories": [
+            "jvm"
+          ],
+          "note": "Host no longer exists in public DNS; Spring artifacts are on repo.spring.io.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "retired",
       "target": "repo.springsource.org"
     },
     {
@@ -1351,6 +3773,18 @@
     },
     {
       "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.zabbix.com/documentation/current/en/manual/installation/install/packages"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "repo.zabbix.com"
+    },
+    {
+      "categories": [
         "jvm"
       ],
       "evidence": [
@@ -1360,6 +3794,43 @@
       "match": "exact",
       "status": "approved",
       "target": "repo1.maven.org"
+    },
+    {
+      "categories": [
+        "jvm",
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.azul.com/core/install/debian"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "repos.azul.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.influxdata.com/influxdb/v2/install/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "repos.influxdata.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://dgpu-docs.intel.com/installation-guides/installing-packages-from-the-intel-repository.html"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "repositories.intel.com"
     },
     {
       "categories": [
@@ -1386,6 +3857,69 @@
       "match": "exact",
       "status": "approved",
       "target": "repository.jboss.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://grafana.com/docs/grafana/latest/setup-grafana/installation/redhat-rhel-fedora/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "rpm.grafana.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://mariadb.org/mirrorbits/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "rpm.mariadb.org"
+    },
+    {
+      "categories": [
+        "javascript",
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/nodesource/distributions/blob/master/DEV_README.md"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "rpm.nodesource.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://developer.hashicorp.com/terraform/install",
+        "https://www.hashicorp.com/en/official-packaging-guide"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "rpm.releases.hashicorp.com"
+    },
+    {
+      "categories": [
+        "linux_packages",
+        "php"
+      ],
+      "evidence": [
+        "https://blog.remirepo.net/pages/Config-en"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "rpms.remirepo.net"
     },
     {
       "categories": [
@@ -1426,6 +3960,80 @@
     },
     {
       "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.debian.org/security/faq"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "security.debian.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/systemd/mkosi/main/mkosi/distribution/ubuntu.py",
+        "https://snapshot.ubuntu.com/"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "security.ubuntu.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://snapcraft.io/docs/reference/administration/network-requirements/index.html"
+      ],
+      "kind": "artifact-cdn",
+      "match": "suffix",
+      "status": "approved",
+      "target": ".snapcraftcontent.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://raw.githubusercontent.com/systemd/mkosi/main/mkosi/distribution/debian.py",
+        "https://snapshot.debian.org/"
+      ],
+      "kind": "archive",
+      "match": "exact",
+      "status": "approved",
+      "target": "snapshot.debian.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://snapshot.ubuntu.com/"
+      ],
+      "kind": "archive",
+      "match": "exact",
+      "status": "approved",
+      "target": "snapshot.ubuntu.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://rocm.docs.amd.com/projects/install-on-linux/en/latest/install/quick-start.html"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "stable.repo.amd.com"
+    },
+    {
+      "categories": [
         "haskell"
       ],
       "evidence": [
@@ -1450,6 +4058,18 @@
     },
     {
       "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://github.com/openvinotoolkit/openvino/blob/f6f5b867a5c046a29dff66fbbe595b87079a53ea/README.md"
+      ],
+      "kind": "artifact-host",
+      "match": "exact",
+      "status": "approved",
+      "target": "storage.openvinotoolkit.org"
+    },
+    {
+      "categories": [
         "go"
       ],
       "evidence": [
@@ -1459,6 +4079,18 @@
       "match": "exact",
       "status": "approved",
       "target": "sum.golang.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://nix.dev/manual/nix/latest/command-ref/conf-file.html"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "tarballs.nixos.org"
     },
     {
       "categories": [
@@ -1474,6 +4106,18 @@
     },
     {
       "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://www.tensorflow.org/hub"
+      ],
+      "kind": "canonical-alias",
+      "match": "exact",
+      "status": "approved",
+      "target": "tfhub.dev"
+    },
+    {
+      "categories": [
         "swift"
       ],
       "evidence": [
@@ -1483,6 +4127,18 @@
       "match": "exact",
       "status": "approved",
       "target": "trunk.cocoapods.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://github.com/openstack/openstack-helm/blob/d2d1043bbc4a913411563a9a6358672bae6e91e0/images/libvirt/Dockerfile"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "ubuntu-cloud.archive.canonical.com"
     },
     {
       "categories": [
@@ -1498,6 +4154,42 @@
     },
     {
       "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://documentation.suse.com/sles/15-SP6/html/SLES-all/article-installation.html"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "updates.suse.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://vault.almalinux.org/"
+      ],
+      "kind": "archive",
+      "match": "exact",
+      "status": "approved",
+      "target": "vault.almalinux.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://vault.centos.org/"
+      ],
+      "kind": "archive",
+      "match": "exact",
+      "status": "approved",
+      "target": "vault.centos.org"
+    },
+    {
+      "categories": [
         "python"
       ],
       "evidence": [
@@ -1510,6 +4202,18 @@
     },
     {
       "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://www.wisemodel.cn/"
+      ],
+      "kind": "model-hub",
+      "match": "exact",
+      "status": "approved",
+      "target": "wisemodel.cn"
+    },
+    {
+      "categories": [
         "jvm"
       ],
       "evidence": [
@@ -1519,6 +4223,48 @@
       "match": "exact",
       "status": "approved",
       "target": "www.jitpack.io"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://github.com/Kaggle/kagglehub"
+      ],
+      "kind": "model-hub",
+      "match": "path",
+      "reviews": [
+        {
+          "categories": [
+            "ai_models"
+          ],
+          "note": "The rest of the site is competitions, notebooks, and datasets, so only model paths are listed.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "approved",
+      "target": "www.kaggle.com/api/v1/models"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://www.kaggle.com/docs/models"
+      ],
+      "kind": "model-hub",
+      "match": "path",
+      "reviews": [
+        {
+          "categories": [
+            "ai_models"
+          ],
+          "note": "The rest of the site is competitions, notebooks, and datasets, so only model paths are listed.",
+          "reviewed_on": "2026-12-29"
+        }
+      ],
+      "status": "approved",
+      "target": "www.kaggle.com/models"
     },
     {
       "categories": [
@@ -1551,6 +4297,139 @@
       "match": "exact",
       "status": "approved",
       "target": "www.piwheels.org"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://www.wisemodel.cn/"
+      ],
+      "kind": "model-hub",
+      "match": "exact",
+      "status": "approved",
+      "target": "www.wisemodel.cn"
+    },
+    {
+      "categories": [
+        "ai_models"
+      ],
+      "evidence": [
+        "https://docs.cloudera.com/machine-learning/1.5.5/model-hub/topics/ml-model-hub-air-gap-installation.html"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "xfiles.ngc.nvidia.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://help.puppet.com/osp/8.11/Content/PuppetCore/enable_the_puppet_platform_repository.htm"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "yum-puppetcore.puppet.com"
+    },
+    {
+      "categories": [
+        "jvm",
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.aws.amazon.com/corretto/latest/corretto-21-ug/generic-linux-install.html"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "yum.corretto.aws"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://docs.datadoghq.com/agent/configuration/network/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "yum.datadoghq.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://yum.oracle.com/"
+      ],
+      "kind": "canonical",
+      "match": "exact",
+      "status": "approved",
+      "target": "yum.oracle.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://yum.postgresql.org/news/aarch64-support-is-available/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "yum.postgresql.org"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://yum.puppet.com/"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "yum.puppet.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.intel.com/content/www/us/en/docs/oneapi-toolkit/installation-guide-linux/latest/install-oneapi-toolkit-with-yum-dnf.html"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "yum.repos.intel.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.rabbitmq.com/docs/install-rpm"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "yum1.rabbitmq.com"
+    },
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "evidence": [
+        "https://www.rabbitmq.com/docs/install-rpm"
+      ],
+      "kind": "vendor-repository",
+      "match": "exact",
+      "status": "approved",
+      "target": "yum2.rabbitmq.com"
     }
   ],
   "schema_version": 1

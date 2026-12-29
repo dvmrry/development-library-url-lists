@@ -7,15 +7,26 @@ review candidates.
 
 ## Deterministic discovery
 
-Operating-system package mirrors (Alpine, Arch, Debian, Nix, Homebrew) are
-deliberately out of scope. The lists cover language and application package
-ecosystems; adding distribution mirrors is a separate decision.
-
 | Source | Machine-readable endpoint | Candidate use | Admission filter |
 | --- | --- | --- | --- |
 | ecosyste.ms Packages | <https://packages.ecosyste.ms/api/v1/registries> | Cross-ecosystem registry catalog | Known Package-URL/ecosystem mapping and valid HTTP(S) registry URL |
 | MirrorZ / CERNET | <https://mirrors.cernet.edu.cn/api/scoring> | Regional and university multi-ecosystem mirrors | Valid public resolver hostname |
 | CRAN | <https://cran.r-project.org/CRAN_mirrors.csv> | R package mirrors | `OK` equals `1` |
+| AlmaLinux | <https://mirrors.almalinux.org/> | Linux mirrors | Mirror table links that name the distribution; sponsor links are ignored |
+| Alpine | <https://mirrors.alpinelinux.org/mirrors.txt> | Linux mirrors | HTTP(S) lines |
+| Arch | <https://archlinux.org/mirrors/status/json/> | Linux mirrors | Active, at least 90% complete, and scored |
+| CentOS Stream | <https://mirrors.centos.org/mirrorlist> | Linux mirrors | HTTP(S) lines |
+| Debian | <https://mirror-master.debian.org/status/Mirrors.masterlist> | Linux mirrors | Sites with an HTTP(S) endpoint |
+| Fedora and EPEL | <https://mirrors.fedoraproject.org/mirrorlist> | Linux mirrors | HTTP(S) lines |
+| Gentoo | <https://api.gentoo.org/mirrors/distfiles.xml> | Linux mirrors | HTTP(S) `uri` elements |
+| openSUSE | <https://mirrors.opensuse.org/> | Linux mirrors | Mirror table links that name the distribution |
+| Rocky Linux | <https://mirrors.rockylinux.org/mirrorlist> | Linux mirrors | HTTP(S) lines |
+| Ubuntu | <https://launchpad.net/ubuntu/+archivemirrors-rss> | Linux mirrors | HTTP(S) item links |
+| Void | <https://raw.githubusercontent.com/void-linux/xmirror/master/mirrors.yaml> | Linux mirrors | Enabled entries |
+
+Hugging Face and other model hubs publish no mirror directory. Their mirrors
+come from public `HF_ENDPOINT` settings, and their download hosts from vendor
+documentation.
 
 Official distribution lists are high-confidence evidence that a host is an
 active package mirror. ecosyste.ms and MirrorZ are third-party catalogs and are

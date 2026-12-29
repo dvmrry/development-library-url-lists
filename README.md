@@ -2,8 +2,9 @@
 
 [![Validate](https://github.com/dvmrry/development-library-url-lists/actions/workflows/validate.yml/badge.svg)](https://github.com/dvmrry/development-library-url-lists/actions/workflows/validate.yml)
 
-Evidence-backed lists of public package repositories, mirrors, hosted registry
-providers, and artifact-distribution endpoints.
+Evidence-backed lists of public package repositories, Linux distribution
+repositories, AI model hubs, their mirrors, hosted registry providers, and
+artifact-distribution endpoints.
 
 The intended control is simple: developer endpoints are denied for normal
 clients, while an internal Artifactory instance is the only system permitted to
@@ -18,6 +19,14 @@ Generated files live in `dist/`:
 - One plain-text file is published for each ecosystem, including Python,
   JavaScript, JVM, .NET, Rust, Go, PHP, Ruby, C/C++, Dart, Erlang/Elixir,
   Haskell, R, Julia, Swift, containers, and multi-ecosystem providers.
+- `linux-packages.txt` holds distribution-run and vendor apt, yum, zypper, apk,
+  pacman, Nix, Flatpak, and Snap repositories. `linux-mirrors.txt` holds the
+  third-party mirrors that distributions list themselves. They are separate so
+  either can be enforced alone; both are part of `all.txt`.
+- `ai-models.txt` holds model hubs such as Hugging Face (`huggingface.co`,
+  `hf.co`, and their download hosts), ModelScope, Ollama, and NVIDIA NGC, their
+  mirrors, and hosts that publish weights directly. Inference APIs and chat
+  products are out of scope unless they share the hub's hostname.
 - `catalog.json` retains category, match type, status, kind, and evidence.
 - `manifest.json` and `SHA256SUMS` provide counts and integrity hashes.
 - `reviews/pending/domains.txt` and `queue.json` provide a minimal handoff for
@@ -37,10 +46,13 @@ repository's built-in `GITHUB_TOKEN`. It:
 1. Searches public code for package-manager settings across npm, Yarn, pnpm,
    pip, uv, Poetry, PDM, Pipenv, Conda, Maven, Gradle, sbt, NuGet, MSBuild,
    Paket, Cargo, Go, Composer, RubyGems, Conan, Dart, Hex, Haskell, R, Julia,
-   CocoaPods, Swift registries, and OCI mirrors.
+   CocoaPods, Swift registries, OCI mirrors, apt, yum, pacman, and apk
+   sources, and Hugging Face endpoint overrides.
 2. Reads default repositories from the official Package-URL definitions.
 3. Reads published registry and mirror catalogs from ecosyste.ms, MirrorZ,
-   and CRAN. Operating-system distribution mirrors are out of scope.
+   and CRAN, plus the official mirror directories of AlmaLinux, Alpine, Arch,
+   CentOS Stream, Debian, EPEL, Fedora, Gentoo, openSUSE, Rocky Linux, Ubuntu,
+   and Void.
 4. Parses only package-manager-specific configuration fields and normalizes
    their public hostnames.
 5. Removes private/test/shared infrastructure, obvious documentation and
@@ -50,7 +62,12 @@ repository's built-in `GITHUB_TOKEN`. It:
    evidence.
 7. Exports a minimal queue for a private Cloudflare/Zscaler pass and optionally
    asks one configured LLM for suggestion-only coverage gaps.
-8. Tests the result and opens or updates an automation pull request.
+8. Looks up every approved host in DNS and reports names that no longer exist
+   in the run summary. It never contacts the hosts or edits the catalog.
+9. Tests the result and opens or updates an automation pull request.
+
+A manual run on any other branch is a dry run: it prints what it found and
+leaves the automation pull request alone.
 
 Collectors contact only the fixed source hosts documented in
 [`docs/data-sources.md`](docs/data-sources.md). Discovered URLs are parsed but
@@ -60,7 +77,10 @@ workflow into an SSRF primitive.
 GitHub code search throttles routinely, so a rate-limited or transient request
 is retried with the server's `Retry-After` or rate-limit reset interval under a whole-run wait
 budget, and a query that still cannot complete is skipped with a warning rather
-than discarding the evidence every other query gathered. Deterministic
+than discarding the evidence every other query gathered. When GitHub keeps
+refusing, the run cools down and carries on with the next query, and each
+week's run starts further along the query list, so queries that miss out one
+week run early in a later one. Deterministic
 rejections such as a malformed query are never retried. A run in which every
 query fails raises instead of reporting an empty result, so a total outage
 cannot be mistaken for a clean run that found nothing. Independent published
@@ -107,6 +127,16 @@ Use `promote.py TARGET --extend --category CATEGORY` after reviewing an exact
 host's new category evidence. Promotion of stale evidence also requires a
 `--review-note` explaining the evidence and blocking scope you reviewed.
 See [the review workflow and offline traffic comparison](docs/review-workflow.md).
+
+Distribution mirrors can be reviewed in bulk. A mirror qualifies when a
+distribution's own directory lists it and its hostname is dedicated to
+mirroring, such as `mirror.` or `ftp.`; hosts that double as an organization's
+website stay in the queue:
+
+~~~console
+python scripts/promote_mirrors.py --check-dns
+python scripts/promote_mirrors.py --check-dns --apply
+~~~
 
 Published entries are never removed automatically; a retired
 endpoint remains in the evidence catalog with status `retired`.

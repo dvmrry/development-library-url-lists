@@ -1,21 +1,21 @@
 {
-  "approved_entry_count": 118,
+  "approved_entry_count": 332,
   "files": {
     "ai-models.txt": {
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "target_count": 0
+      "sha256": "3d3e0ac14c98d72794a8d93a05971faf26914762061abb5ae85fb67e53d57089",
+      "target_count": 38
     },
     "all.txt": {
-      "sha256": "9e2ae4fca2332b3fe2b0693409b2c99fa53720019529f3c8e0190df9e4f21cd2",
-      "target_count": 118
+      "sha256": "f17fa26ea86ab164c69bdd303d4dfe7c9095f7abc6869330beeb3c7731c4c40b",
+      "target_count": 332
     },
     "catalog.json": {
-      "sha256": "9c225205938fe4356559996fb7127dfb5b9d06a7ab59fe91a5c83309d6983295",
+      "sha256": "163afcd529e2e8c8c2c5dfc42fcdda15978bf9dcd48474e690336d11180c715c",
       "target_count": null
     },
     "containers.txt": {
-      "sha256": "8d6a5a970126682b85426c83ef9334068db3bf54b638f3424f398ef80dbaa54f",
-      "target_count": 16
+      "sha256": "9bb3af047639e8964288b8cac3e6eb8edcc9ac308e625f40615ea25858bad5b7",
+      "target_count": 21
     },
     "cpp.txt": {
       "sha256": "c8a713bdb8edf78488a93d66ad6ace2c163429f4bafef60d0e7aa6ded1e470b9",
@@ -26,8 +26,8 @@
       "target_count": 4
     },
     "dotnet.txt": {
-      "sha256": "8d362cca7883619e951fcb06f4c008a60621369a8ad2b4b09f9301f301fa1e07",
-      "target_count": 8
+      "sha256": "a638de7e33c9f007229104de261925e64abda109a7acc87279e3e337b874891d",
+      "target_count": 9
     },
     "erlang.txt": {
       "sha256": "e63a512fb5039b86c2a56266854b8a16837b0968916dfb6fa02cd813b6ddbe98",
@@ -42,36 +42,36 @@
       "target_count": 4
     },
     "javascript.txt": {
-      "sha256": "2d482af9872cac3eea7c0b8649f9c1cb24d7e4516ae105f1c58a4d55630348df",
-      "target_count": 8
+      "sha256": "d76181d9b6e59930a7b41e39a07bcca9ac48e24827f77f5300a256c1042733fd",
+      "target_count": 11
     },
     "julia.txt": {
       "sha256": "47b1539b09c7295c6582e23cab901f45520c893a3ea621169cbd10ae87363ac7",
       "target_count": 3
     },
     "jvm.txt": {
-      "sha256": "77af4f0d0b10e74458670509889084d62dd03851dfeb0d0e29d15ef50c233030",
-      "target_count": 27
+      "sha256": "7f790626bd7d0fce4784a54049c8b1cb4b20c69740d8ae300f5e769ae1845cfd",
+      "target_count": 31
     },
     "linux-mirrors.txt": {
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "target_count": 0
+      "sha256": "919f42d76a0fb2673f138ccd3846c4f8a3b27d9d7e4b9b947d813078be558691",
+      "target_count": 3
     },
     "linux-packages.txt": {
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "target_count": 0
+      "sha256": "1d6e03e3c8e5f412b718ac0863a54b5263835702487eda6d39828d50c3f12c96",
+      "target_count": 177
     },
     "multi-ecosystem.txt": {
-      "sha256": "f0903ab26e238c56a87a85ebd322b47181afb8e9619cc932c39223d2f8609f49",
-      "target_count": 15
+      "sha256": "202937f820bdb8c24671108d6a08198b7fa395d62a607adc20d1d9cd216e1d82",
+      "target_count": 17
     },
     "php.txt": {
-      "sha256": "3ab60fbe1574da48a1abe7f92adf06323655322a26e6df2dc2512508f649d9a6",
-      "target_count": 5
+      "sha256": "82b004b2485df7a24f3cf01727cf36675d23ba6c973b4f0d4b461bb6b8a8b8b9",
+      "target_count": 7
     },
     "python.txt": {
-      "sha256": "b65f271befa08bf30c5bbb93465152b218fd3a877405a6802451ecd55de3ccc0",
-      "target_count": 22
+      "sha256": "25b5e501cb5ff0d38b13dd795208ac6a93fd83495521fc68abcde45dbf9f7e0f",
+      "target_count": 23
     },
     "r.txt": {
       "sha256": "80d7a0449e9b100d023e18a32b21c2be7157b5418f6e0dadde8d8c738840ac49",
@@ -92,5 +92,5 @@
   },
   "schema_version": 1,
   "source": "data/catalog.json",
-  "unique_target_count": 118
+  "unique_target_count": 332
 }

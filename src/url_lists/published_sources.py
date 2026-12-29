@@ -97,8 +97,7 @@ ECOSYSTEMS_URL = (
 MIRRORZ_URL = "https://mirrors.cernet.edu.cn/api/scoring"
 CRAN_URL = "https://cran.r-project.org/CRAN_mirrors.csv"
 
-# Official distribution mirror directories. Each one is maintained by the
-# distribution itself, so a listed host is a working mirror by definition.
+# Mirror directories that each distribution publishes about itself.
 ALMALINUX_URL = "https://mirrors.almalinux.org/"
 ALPINE_URL = "https://mirrors.alpinelinux.org/mirrors.txt"
 ARCH_URL = "https://archlinux.org/mirrors/status/json/"
@@ -534,19 +533,26 @@ class _TableLinkParser(HTMLParser):
 
 
 def parse_mirror_table(
-    text: str, *, distribution: str, source: str, own_domain: str
+    text: str, *, distribution: str, source: str, keyword: str, own_domain: str
 ) -> list[dict[str, str]]:
-    """Read a distribution's HTML mirror table, skipping its own site links."""
+    """Read a distribution's HTML mirror table.
+
+    These tables also link to each sponsor's ordinary website, so a link counts
+    only when its host or path names the distribution being mirrored.
+    """
 
     parser = _TableLinkParser()
     parser.feed(text)
     urls = []
     for link in parser.links:
         try:
-            hostname = urlsplit(link).hostname or ""
+            parsed = urlsplit(link)
+            hostname = (parsed.hostname or "").lower()
         except ValueError:
             continue
-        if hostname != own_domain and not hostname.endswith(f".{own_domain}"):
+        if hostname == own_domain or hostname.endswith(f".{own_domain}"):
+            continue
+        if keyword in hostname or keyword in parsed.path.lower():
             urls.append(link)
     return _linux_mirrors(
         urls,
@@ -608,20 +614,24 @@ def _linux_collectors(
             text, distribution=distribution, source=source
         )
 
-    def table(distribution: str, source: str, domain: str):
+    def table(distribution: str, source: str, keyword: str):
         return lambda text: parse_mirror_table(
-            text, distribution=distribution, source=source, own_domain=domain
+            text,
+            distribution=distribution,
+            source=source,
+            keyword=keyword,
+            own_domain=f"{distribution}.org",
         )
 
     text_feeds = (
-        ("almalinux", ALMALINUX_URL, 100, table("almalinux", ALMALINUX_URL, "almalinux.org")),
+        ("almalinux", ALMALINUX_URL, 100, table("almalinux", ALMALINUX_URL, "alma")),
         ("alpine", ALPINE_URL, 20, lines("alpine")),
         ("centos", CENTOS_URL, 20, lines("centos")),
         ("debian", DEBIAN_URL, 100, parse_debian_masterlist),
         ("epel", EPEL_URL, 50, lines("epel")),
         ("fedora", FEDORA_URL, 30, lines("fedora")),
         ("gentoo", GENTOO_URL, 20, parse_gentoo_mirrors),
-        ("opensuse", OPENSUSE_URL, 30, table("opensuse", OPENSUSE_URL, "opensuse.org")),
+        ("opensuse", OPENSUSE_URL, 30, table("opensuse", OPENSUSE_URL, "suse")),
         ("rocky", ROCKY_URL, 50, lines("rocky")),
         ("ubuntu", UBUNTU_URL, 200, parse_ubuntu_mirrors),
         ("void", VOID_URL, 5, parse_void_mirrors),

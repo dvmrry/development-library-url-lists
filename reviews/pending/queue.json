@@ -2994,24 +2994,29 @@
       "target": "artifactory.silabs.net"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "jvm",
+        "linux_packages"
+      ],
       "categories": [
         "jvm"
       ],
       "confidence": "medium",
       "content_count": 2,
-      "covered_by": [],
+      "covered_by": [
+        "artifacts.elastic.co"
+      ],
       "domain": "artifacts.elastic.co",
       "evidence_urls": [
         "https://github.com/wso2/product-ei/blob/c60376b439d608ed915333de3161251efb723693/pom.xml",
         "https://github.com/wso2/product-mi-tooling/blob/90c4c31252b086071519f25b86c9d06ebf4e90a3/pom.xml"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 1,
       "repository_count": 2,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [],
       "source_kinds": [
         "github-code"
@@ -6168,23 +6173,28 @@
       "target": "oss.jfrog.org"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "jvm",
+        "linux_packages"
+      ],
       "categories": [
         "jvm"
       ],
       "confidence": "low",
       "content_count": 1,
-      "covered_by": [],
+      "covered_by": [
+        "packages.confluent.io"
+      ],
       "domain": "packages.confluent.io",
       "evidence_urls": [
         "https://github.com/Aiven-Open/jdbc-connector-for-apache-kafka/blob/b56b25a092cd644ba70c67f9f1f0093255bd0456/build.gradle.kts"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 1,
       "repository_count": 1,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [],
       "source_kinds": [
         "github-code"
@@ -6739,23 +6749,28 @@
       "target": "repo.magento.com"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_packages",
+        "python"
+      ],
       "categories": [
         "python"
       ],
       "confidence": "low",
       "content_count": 1,
-      "covered_by": [],
+      "covered_by": [
+        "repo.radeon.com"
+      ],
       "domain": "repo.radeon.com",
       "evidence_urls": [
         "https://github.com/beecave-homelab/insanely-fast-whisper-rocm/blob/c60e8521c3cf9b29499df063eca1f6d8ac9f3a70/pyproject.toml"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 1,
       "repository_count": 1,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [],
       "source_kinds": [
         "github-code"

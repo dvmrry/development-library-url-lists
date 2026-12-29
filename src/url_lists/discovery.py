@@ -993,6 +993,7 @@ def run_network_discovery(
     *,
     token: str | None = None,
     metrics: dict[str, Any] | None = None,
+    code_search: bool = True,
 ) -> int:
     """Run all collectors and persist newly evidenced candidates."""
 
@@ -1013,12 +1014,13 @@ def run_network_discovery(
     catalog = load_catalog(root)
     observations = []
     try:
-        observations.extend(
-            collect_github_code(
-                rotate_queries(queries), token=github_token, metrics=metrics
+        if code_search:
+            observations.extend(
+                collect_github_code(
+                    rotate_queries(queries), token=github_token, metrics=metrics
+                )
             )
-        )
-        metrics["refreshed_sources"].append("github-code")
+            metrics["refreshed_sources"].append("github-code")
     except DiscoveryError as error:
         metrics["failed_sources"].append("github-code")
         print(

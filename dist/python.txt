@@ -1,4 +1,5 @@
 conda.anaconda.org
+download.openmmlab.com
 download.pytorch.org
 files.pythonhosted.org
 mirror.nju.edu.cn
@@ -12,11 +13,11 @@ prefix.dev
 pypi.douban.com
 pypi.doubanio.com
 pypi.mirrors.ustc.edu.cn
-pypi.ngc.nvidia.com
 pypi.nvidia.com
 pypi.org
 pypi.tuna.tsinghua.edu.cn
 repo.anaconda.com
+repo.radeon.com
 test.pypi.org
 wheels.home-assistant.io
 www.piwheels.org

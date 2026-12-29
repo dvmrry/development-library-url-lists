@@ -9,6 +9,8 @@ maven.pkg.github.com
 npm.pkg.github.com
 nuget.pkg.github.com
 packagecloud.io
+packages.broadcom.com
+packages.buildkite.com
 .pkg.dev
 pkgs.dev.azure.com
 registry.gitlab.com

@@ -4,5 +4,6 @@ api.nuget.org
 globalcdn.nuget.org
 .myget.org
 nuget.pkg.github.com
+packages.microsoft.com
 pkgs.dev.azure.com
 www.nuget.org
