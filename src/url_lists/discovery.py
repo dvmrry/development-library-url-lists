@@ -32,7 +32,11 @@ TRUSTED_NETWORK_HOSTS = {"api.github.com", "raw.githubusercontent.com"}
 MAX_REQUEST_ATTEMPTS = 4
 RETRYABLE_STATUS_CODES = frozenset({429, 500, 502, 503, 504})
 MAX_RETRY_DELAY_SECONDS = 60.0
-MAX_TOTAL_RETRY_SECONDS = 600.0
+MAX_TOTAL_RETRY_SECONDS = 1500.0
+THROTTLE_COOLDOWN_SECONDS = 180.0
+# Hosted runners often finish only part of the query list before GitHub
+# throttles them. Starting each week further along keeps the tail from starving.
+WEEKLY_ROTATION_STEP = 8
 SOURCE_ROLES = frozenset(
     {
         "configuration",
@@ -128,6 +132,18 @@ class _RetryBudget:
         self.remaining = total_seconds
         self.deferred_hosts: set[str] = set()
 
+    def cool_down(self, hostname: str) -> bool:
+        """Wait out a throttled host once more, if the shared budget allows."""
+
+        if hostname not in self.deferred_hosts:
+            return False
+        granted = self.claim(THROTTLE_COOLDOWN_SECONDS)
+        if granted is None:
+            return False
+        time.sleep(granted)
+        self.deferred_hosts.discard(hostname)
+        return True
+
     @property
     def exhausted(self) -> bool:
         return self.remaining <= 0
@@ -187,6 +203,35 @@ def _retry_delay(error: Exception, attempt: int) -> float:
     return min(2.0**attempt, MAX_RETRY_DELAY_SECONDS)
 
 
+def _throttle_details(error: Exception | None) -> str:
+    """Summarize GitHub's own reason for refusing a request."""
+
+    headers = getattr(error, "headers", None)
+    if headers is None:
+        return ""
+    names = ("Retry-After", "x-ratelimit-resource", "x-ratelimit-remaining")
+    details = [f"{name.lower()}={headers.get(name)}" for name in names if headers.get(name)]
+    try:
+        message = json.loads(error.read(2_000)).get("message", "")
+    except Exception:  # noqa: BLE001 - diagnostics must never mask the failure
+        message = ""
+    if message:
+        details.append(f"message={message}")
+    return f" ({'; '.join(details)})" if details else ""
+
+
+def rotate_queries(
+    queries: list[dict[str, Any]], *, week: int | None = None
+) -> list[dict[str, Any]]:
+    """Start each week's run at a different query so partial runs add up."""
+
+    if not queries:
+        return []
+    number = int(time.time() // 604_800) if week is None else week
+    offset = number * WEEKLY_ROTATION_STEP % len(queries)
+    return queries[offset:] + queries[:offset]
+
+
 def _get_bytes(
     url: str,
     *,
@@ -231,6 +276,7 @@ def _get_bytes(
         retry_budget.deferred_hosts.add(hostname)
     raise DiscoveryError(
         f"trusted source request failed for {safe_url}: {last_error}"
+        f"{_throttle_details(last_error)}"
     ) from last_error
 
 
@@ -338,6 +384,7 @@ def collect_github_code(
             "https://api.github.com/search/code"
             f"?q={quote(search_text)}&per_page={maximum}"
         )
+        retry_budget.cool_down("api.github.com")
         try:
             result = _get_json(search_url, token=token, budget=retry_budget)
             metrics["queries_completed"] += 1
@@ -417,7 +464,11 @@ def collect_github_code(
                         "content_sha256": content_sha256,
                     }
                 )
-        if query_index + 1 < len(query_list) and delay_seconds:
+        if (
+            query_index + 1 < len(query_list)
+            and delay_seconds
+            and "api.github.com" not in retry_budget.deferred_hosts
+        ):
             time.sleep(delay_seconds)
     if extraction_failures:
         print(
@@ -963,7 +1014,9 @@ def run_network_discovery(
     observations = []
     try:
         observations.extend(
-            collect_github_code(queries, token=github_token, metrics=metrics)
+            collect_github_code(
+                rotate_queries(queries), token=github_token, metrics=metrics
+            )
         )
         metrics["refreshed_sources"].append("github-code")
     except DiscoveryError as error:
