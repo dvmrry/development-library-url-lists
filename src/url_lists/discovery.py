@@ -210,8 +210,9 @@ def query_batch(
     """Return today's share of the queries; consecutive days cover them all.
 
     GitHub throttles code search from hosted runners after a handful of
-    requests and may ask for a wait longer than the job. Small daily batches
-    get through where one long weekly run does not.
+    requests, sometimes before the first one succeeds, and may ask for a wait
+    longer than the job. Small daily batches fail fast and give every query a
+    fresh chance about once a week.
     """
 
     if size <= 0 or size >= len(queries):

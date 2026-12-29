@@ -78,8 +78,9 @@ GitHub code search throttles routinely, so a rate-limited or transient request
 is retried with the server's `Retry-After` or rate-limit reset interval under a whole-run wait
 budget, and a query that still cannot complete is skipped with a warning rather
 than discarding the evidence every other query gathered. GitHub often
-refuses code search from hosted runners after a handful of requests, so each
-daily run covers eight queries and the full list takes about a week. An
+refuses code search from hosted runners after a handful of requests, or before
+the first, so each daily run tries eight queries and every query comes round
+about once a week. An
 optional `DISCOVERY_GITHUB_TOKEN` repository secret, holding a read-only token
 for public repositories, makes the search use that token's own quota.
 Deterministic rejections such as a malformed query are never retried. A run in which every
