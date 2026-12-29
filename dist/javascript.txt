@@ -1,8 +1,11 @@
 cdn.jsdelivr.net
+deb.nodesource.com
 deno.land
+dl.yarnpkg.com
 jsr.io
 npm.pkg.github.com
 registry.npmjs.org
 registry.npmmirror.com
 registry.yarnpkg.com
+rpm.nodesource.com
 unpkg.com

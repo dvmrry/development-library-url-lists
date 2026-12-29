@@ -2,21 +2,64 @@ name: Discover package repositories
 
 on:
   schedule:
-    - cron: "17 3 * * 2"
+    - cron: "17 3 * * *"
   workflow_dispatch:
+    inputs:
+      cloudflare_smoke:
+        description: Test one private Cloudflare batch against the open discovery PR
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
   pull-requests: write
 
 concurrency:
-  group: url-list-discovery
+  group: url-list-discovery-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  discover:
+  cloudflare-smoke:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.cloudflare_smoke }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.11"
+
+      - name: Restore candidates from the open automation pull request
+        env:
+          UPDATE_BRANCH: automation/update-url-list-candidates
+        shell: bash
+        run: |
+          git fetch --no-tags --depth=1 origin "$UPDATE_BRANCH"
+          git restore --source=FETCH_HEAD -- data/candidates.json
+
+      - name: Test one private Cloudflare batch
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python scripts/enrich_cloudflare.py --max-calls 1 --stale-days 90
+
+      - name: Confirm detailed results stayed private
+        shell: bash
+        run: |
+          test -f .private/cloudflare/latest.json
+          test -f .private/cloudflare/latest.md
+          echo "Cloudflare returned a structurally valid batch. Detailed classifications remain only on this disposable runner."
+
+  discover:
+    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.cloudflare_smoke }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -33,13 +76,20 @@ jobs:
         run: |
           if git ls-remote --exit-code --heads origin "refs/heads/$UPDATE_BRANCH" >/dev/null; then
             git fetch --no-tags origin "$UPDATE_BRANCH"
-            git restore --source=FETCH_HEAD -- data/candidates.json
+            python scripts/restore_candidates.py
+            if git cat-file -e FETCH_HEAD:reviews/llm/latest.json 2>/dev/null && git cat-file -e FETCH_HEAD:reviews/llm/latest.md 2>/dev/null; then
+              git restore --source=FETCH_HEAD -- reviews/llm/latest.json reviews/llm/latest.md
+            fi
           fi
 
       - name: Discover candidates and render outputs
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/update.py --network
+          # Optional: a read-only personal token has its own code search quota.
+          GITHUB_TOKEN: ${{ secrets.DISCOVERY_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+        run: python scripts/update.py --network --query-batch 8
+
+      - name: Report approved hosts missing from DNS
+        run: python scripts/check_hosts.py
 
       - name: Optional OpenAI coverage review
         if: vars.LLM_REVIEW_PROVIDER == 'openai'
@@ -74,13 +124,23 @@ jobs:
           python -m unittest discover -s tests -v
           python scripts/validate.py
 
+      - name: Show dry-run candidates
+        if: github.ref_name != github.event.repository.default_branch
+        run: |
+          echo "Manual runs outside the default branch never touch the automation pull request."
+          python scripts/show_candidates.py --category linux_mirrors --category linux_packages --category ai_models
+          echo "::group::Mirrors that qualify for bulk promotion"
+          python scripts/promote_mirrors.py --check-dns
+          echo "::endgroup::"
+
       - name: Open or update discovery pull request
+        if: github.ref_name == github.event.repository.default_branch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           UPDATE_BRANCH: automation/update-url-list-candidates
         shell: bash
         run: |
-          if ! git status --porcelain -- data/candidates.json dist reviews/llm | grep -q .; then
+          if ! git status --porcelain -- data/candidates.json dist reviews/llm reviews/pending | grep -q .; then
             echo "No new evidence was discovered."
             exit 0
           fi
@@ -89,6 +149,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$UPDATE_BRANCH"
           git add -- data/candidates.json dist
+          git add -- reviews/pending
           if [ -d reviews/llm ]; then
             git add -- reviews/llm
           fi
@@ -100,5 +161,5 @@ jobs:
               --base main \
               --head "$UPDATE_BRANCH" \
               --title "chore: refresh URL discovery candidates" \
-              --body "Automated discovery from public package-manager configurations and Package-URL definitions. Candidates require human review before promotion. If configured, reviews/llm/latest.md contains suggestion-only LLM gap analysis; its links remain unverified until a person checks them."
+              --body "Automated discovery from public package-manager configurations, Package-URL definitions, and published registry/mirror catalogs. Candidates require human review before promotion. reviews/pending contains the public handoff queue for a private Cloudflare/Zscaler pass. If configured, reviews/llm/latest.md contains suggestion-only LLM gap analysis; its links remain unverified until a person checks them."
           fi

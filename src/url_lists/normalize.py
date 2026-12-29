@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ipaddress
 import re
+from functools import lru_cache
 from urllib.parse import urlsplit
 
 
@@ -114,6 +115,7 @@ def normalize_target(value: str, *, preserve_path: bool = True) -> str:
     return f".{hostname}" if suffix else authority + path
 
 
+@lru_cache(maxsize=16_384)
 def target_hostname(target: str) -> str:
     """Extract the hostname from an already-normalized target."""
 

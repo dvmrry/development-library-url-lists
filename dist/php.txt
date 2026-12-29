@@ -1,4 +1,7 @@
 asset-packagist.org
+mirrors.aliyun.com
 packages.drupal.org
+packages.sury.org
 packagist.org
 repo.packagist.org
+rpms.remirepo.net

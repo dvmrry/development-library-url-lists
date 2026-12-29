@@ -1,5 +1,8 @@
 auth.docker.io
 cgr.dev
+container-registry.oracle.com
+dhi.io
+docker-images-prod.6aa30f8b08e16409b46e0173d6de2f56.r2.cloudflarestorage.com
 gcr.io
 ghcr.io
 hub.docker.com
@@ -13,4 +16,6 @@ registry-1.docker.io
 registry.access.redhat.com
 registry.gitlab.com
 registry.k8s.io
+registry.opensuse.org
 registry.redhat.io
+registry.suse.com

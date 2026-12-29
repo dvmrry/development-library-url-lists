@@ -1,4 +1,20 @@
 {
-  "schema_version": 1,
-  "rejections": []
+  "rejections": [
+    {
+      "categories": [
+        "linux_packages"
+      ],
+      "reason": "Helm's former apt and yum host. The domain lapsed and was registered by an unrelated party in 2026, so it is no longer a package repository. Helm's packages moved to packages.buildkite.com.",
+      "rejected_on": "2026-12-29",
+      "sources": [
+        {
+          "repository": "helm/helm-www",
+          "source": "https://helm.sh/blog/security-notice-baltocdn",
+          "source_kind": "vendor-notice"
+        }
+      ],
+      "target": "baltocdn.com"
+    }
+  ],
+  "schema_version": 1
 }
