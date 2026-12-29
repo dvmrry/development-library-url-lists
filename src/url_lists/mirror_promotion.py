@@ -22,6 +22,8 @@ def has_dedicated_name(hostname: str) -> bool:
     """Report whether a label below the public suffix names a mirror service."""
 
     labels = hostname.lower().split(".")[:-1]
+    if labels and labels[0] == "www":
+        return False
     tokens = [token for label in labels for token in label.split("-")]
     return any(
         "mirror" in token or _DEDICATED_TOKEN.fullmatch(token) for token in tokens

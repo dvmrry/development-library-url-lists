@@ -192,7 +192,7 @@ class MirrorPromotionTests(unittest.TestCase):
     def test_only_dedicated_hostnames_qualify(self) -> None:
         for name in ("mirror.vendor.net", "us-mirror2.vendor.net", "ftp.vendor.net"):
             self.assertTrue(has_dedicated_name(name), name)
-        for name in ("www.vendor.edu", "vendor.net", "archery.vendor.net"):
+        for name in ("www.vendor.edu", "www.suse.com", "vendor.net", "archery.vendor.net"):
             self.assertFalse(has_dedicated_name(name), name)
 
     def test_promotion_needs_current_official_listing(self) -> None:

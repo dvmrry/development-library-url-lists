@@ -1221,23 +1221,27 @@
       "target": "espejito.fder.edu.uy"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "ftp.belnet.be"
+      ],
       "domain": "ftp.belnet.be",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -1250,23 +1254,27 @@
       "target": "ftp.belnet.be"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "ftp.cc.uoc.gr"
+      ],
       "domain": "ftp.cc.uoc.gr",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -1279,23 +1287,27 @@
       "target": "ftp.cc.uoc.gr"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "ftp.cixug.es"
+      ],
       "domain": "ftp.cixug.es",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -1308,23 +1320,27 @@
       "target": "ftp.cixug.es"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "ftp.fau.de"
+      ],
       "domain": "ftp.fau.de",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -1337,23 +1353,27 @@
       "target": "ftp.fau.de"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "ftp.gwdg.de"
+      ],
       "domain": "ftp.gwdg.de",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -1366,23 +1386,27 @@
       "target": "ftp.gwdg.de"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "ftp.osuosl.org"
+      ],
       "domain": "ftp.osuosl.org",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -1395,23 +1419,27 @@
       "target": "ftp.osuosl.org"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "ftp.uni-sofia.bg"
+      ],
       "domain": "ftp.uni-sofia.bg",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -1424,23 +1452,27 @@
       "target": "ftp.uni-sofia.bg"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "ftp.ussg.iu.edu"
+      ],
       "domain": "ftp.ussg.iu.edu",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -1453,23 +1485,27 @@
       "target": "ftp.ussg.iu.edu"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "ftp.yz.yamagata-u.ac.jp"
+      ],
       "domain": "ftp.yz.yamagata-u.ac.jp",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -1540,23 +1576,27 @@
       "target": "mirror-hk.koddos.net"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirror.aarnet.edu.au"
+      ],
       "domain": "mirror.aarnet.edu.au",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -1569,23 +1609,27 @@
       "target": "mirror.aarnet.edu.au"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirror.accum.se"
+      ],
       "domain": "mirror.accum.se",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -1598,23 +1642,27 @@
       "target": "mirror.accum.se"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirror.cedia.org.ec"
+      ],
       "domain": "mirror.cedia.org.ec",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -1627,23 +1675,27 @@
       "target": "mirror.cedia.org.ec"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirror.chpc.utah.edu"
+      ],
       "domain": "mirror.chpc.utah.edu",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -1656,23 +1708,27 @@
       "target": "mirror.chpc.utah.edu"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirror.clientvps.com"
+      ],
       "domain": "mirror.clientvps.com",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -1685,23 +1741,27 @@
       "target": "mirror.clientvps.com"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirror.csclub.uwaterloo.ca"
+      ],
       "domain": "mirror.csclub.uwaterloo.ca",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -1714,23 +1774,27 @@
       "target": "mirror.csclub.uwaterloo.ca"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirror.dogado.de"
+      ],
       "domain": "mirror.dogado.de",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -1772,23 +1836,27 @@
       "target": "mirror.fcaglp.unlp.edu.ar"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirror.ibcp.fr"
+      ],
       "domain": "mirror.ibcp.fr",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -1801,23 +1869,27 @@
       "target": "mirror.ibcp.fr"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirror.its.umich.edu"
+      ],
       "domain": "mirror.its.umich.edu",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -1830,23 +1902,27 @@
       "target": "mirror.its.umich.edu"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirror.kamp.de"
+      ],
       "domain": "mirror.kamp.de",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -1917,23 +1993,27 @@
       "target": "mirror.library.ucy.ac.cy"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirror.lyrahosting.com"
+      ],
       "domain": "mirror.lyrahosting.com",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -1946,25 +2026,29 @@
       "target": "mirror.lyrahosting.com"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "multi_ecosystem",
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirror.lzu.edu.cn"
+      ],
       "domain": "mirror.lzu.edu.cn",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv",
         "https://mirrors.cernet.edu.cn/api/scoring"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -1978,23 +2062,27 @@
       "target": "mirror.lzu.edu.cn"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirror.maeen.sa"
+      ],
       "domain": "mirror.maeen.sa",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -2007,23 +2095,27 @@
       "target": "mirror.maeen.sa"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirror.marwan.ma"
+      ],
       "domain": "mirror.marwan.ma",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -2036,23 +2128,27 @@
       "target": "mirror.marwan.ma"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirror.metanet.ch"
+      ],
       "domain": "mirror.metanet.ch",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -2094,23 +2190,27 @@
       "target": "mirror.niser.ac.in"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirror.rabisu.com"
+      ],
       "domain": "mirror.rabisu.com",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -2123,23 +2223,27 @@
       "target": "mirror.rabisu.com"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirror.truenetwork.ru"
+      ],
       "domain": "mirror.truenetwork.ru",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -2181,23 +2285,27 @@
       "target": "mirror.uned.ac.cr"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirrors.cicku.me"
+      ],
       "domain": "mirrors.cicku.me",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -2239,23 +2347,27 @@
       "target": "mirrors.cqu.edu.cn"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirrors.dotsrc.org"
+      ],
       "domain": "mirrors.dotsrc.org",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -2268,23 +2380,27 @@
       "target": "mirrors.dotsrc.org"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirrors.hust.edu.cn"
+      ],
       "domain": "mirrors.hust.edu.cn",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -2355,25 +2471,29 @@
       "target": "mirrors.nwafu.edu.cn"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "multi_ecosystem",
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirrors.qlu.edu.cn"
+      ],
       "domain": "mirrors.qlu.edu.cn",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv",
         "https://mirrors.cernet.edu.cn/api/scoring"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -2387,23 +2507,27 @@
       "target": "mirrors.qlu.edu.cn"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirrors.sjtug.sjtu.edu.cn"
+      ],
       "domain": "mirrors.sjtug.sjtu.edu.cn",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -2448,25 +2572,29 @@
       "target": "mirrors.sustech.edu.cn"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "multi_ecosystem",
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirrors.xjtu.edu.cn"
+      ],
       "domain": "mirrors.xjtu.edu.cn",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv",
         "https://mirrors.cernet.edu.cn/api/scoring"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -2480,23 +2608,27 @@
       "target": "mirrors.xjtu.edu.cn"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "r"
       ],
       "confidence": "high",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirrors.zju.edu.cn"
+      ],
       "domain": "mirrors.zju.edu.cn",
       "evidence_urls": [
         "https://cran.r-project.org/CRAN_mirrors.csv"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [
         "cran"
       ],
@@ -3520,23 +3652,27 @@
       "target": "mirror.bjtu.edu.cn"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "multi_ecosystem"
       ],
       "confidence": "medium",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirror.nyist.edu.cn"
+      ],
       "domain": "mirror.nyist.edu.cn",
       "evidence_urls": [
         "https://mirrors.cernet.edu.cn/api/scoring"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [],
       "source_kinds": [
         "published-list"
@@ -3574,23 +3710,27 @@
       "target": "mirror.sysu.edu.cn"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "multi_ecosystem"
       ],
       "confidence": "medium",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirrors.hit.edu.cn"
+      ],
       "domain": "mirrors.hit.edu.cn",
       "evidence_urls": [
         "https://mirrors.cernet.edu.cn/api/scoring"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [],
       "source_kinds": [
         "published-list"
@@ -3628,23 +3768,27 @@
       "target": "mirrors.jcut.edu.cn"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "multi_ecosystem"
       ],
       "confidence": "medium",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirrors.jlu.edu.cn"
+      ],
       "domain": "mirrors.jlu.edu.cn",
       "evidence_urls": [
         "https://mirrors.cernet.edu.cn/api/scoring"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [],
       "source_kinds": [
         "published-list"
@@ -3655,23 +3799,27 @@
       "target": "mirrors.jlu.edu.cn"
     },
     {
-      "approved_categories": [],
+      "approved_categories": [
+        "linux_mirrors"
+      ],
       "categories": [
         "multi_ecosystem"
       ],
       "confidence": "medium",
       "content_count": 0,
-      "covered_by": [],
+      "covered_by": [
+        "mirrors.sdu.edu.cn"
+      ],
       "domain": "mirrors.sdu.edu.cn",
       "evidence_urls": [
         "https://mirrors.cernet.edu.cn/api/scoring"
       ],
-      "extend_existing": false,
+      "extend_existing": true,
       "owner_count": 0,
       "repository_count": 0,
       "repository_urls": [],
       "review_flags": [],
-      "review_kind": "new-target",
+      "review_kind": "additional-categories",
       "source_ecosystems": [],
       "source_kinds": [
         "published-list"

@@ -224,8 +224,10 @@ python scripts/reject.py hub.spigotmc.org --reason 'REPLACE with rejection ratio
 ### mirror.lzu.edu.cn
 
 - Ecosystems: multi_ecosystem, r; evidence confidence: high.
-- Review: new-target; flags: none.
+- Review: additional-categories; flags: none.
 - Code reach: 0 owners / 0 repositories / 0 content hashes.
+- Already approved for: linux_mirrors.
+- Existing coverage: mirror.lzu.edu.cn. A suffix-covered host gets an exact category entry; the suffix is not widened.
 - Observed repository targets: unavailable in older evidence; inspect the configuration before choosing host/path scope.
 - [Evidence 1](<https://cran.r-project.org/CRAN_mirrors.csv>)
 - [Evidence 2](<https://mirrors.cernet.edu.cn/api/scoring>)
@@ -233,7 +235,7 @@ python scripts/reject.py hub.spigotmc.org --reason 'REPLACE with rejection ratio
 After inspecting evidence and scope, choose a decision:
 
 ```sh
-python scripts/promote.py mirror.lzu.edu.cn --category multi_ecosystem --category r --review-note 'REPLACE with scope and evidence review'
+python scripts/promote.py mirror.lzu.edu.cn --category multi_ecosystem --category r --extend --review-note 'REPLACE with scope and evidence review'
 ```
 
 Or reject:

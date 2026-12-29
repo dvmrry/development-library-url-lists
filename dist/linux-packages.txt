@@ -34,6 +34,7 @@ cache.nixos.org
 cdimage.debian.org
 cdimage.ubuntu.com
 cdn-ubi.redhat.com
+cdn.alpinelinux.org
 cdn.amazonlinux.com
 cdn.azul.com
 cdn.opensuse.org
