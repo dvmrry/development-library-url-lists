@@ -22,9 +22,10 @@ def main() -> int:
         help="query trusted free sources before rendering",
     )
     parser.add_argument(
-        "--skip-code-search",
-        action="store_true",
-        help="with --network, refresh only the published catalogs",
+        "--query-batch",
+        type=int,
+        metavar="SIZE",
+        help="run only today's share of the code searches (default: all of them)",
     )
     arguments = parser.parse_args()
 
@@ -33,7 +34,7 @@ def main() -> int:
         metrics = {}
         try:
             additions = run_network_discovery(
-                ROOT, metrics=metrics, code_search=not arguments.skip_code_search
+                ROOT, metrics=metrics, query_batch_size=arguments.query_batch
             )
         except DiscoveryError as error:
             print(f"Discovery failed: {error}", file=sys.stderr)

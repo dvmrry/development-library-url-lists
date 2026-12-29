@@ -32,11 +32,7 @@ TRUSTED_NETWORK_HOSTS = {"api.github.com", "raw.githubusercontent.com"}
 MAX_REQUEST_ATTEMPTS = 4
 RETRYABLE_STATUS_CODES = frozenset({429, 500, 502, 503, 504})
 MAX_RETRY_DELAY_SECONDS = 60.0
-MAX_TOTAL_RETRY_SECONDS = 1500.0
-THROTTLE_COOLDOWN_SECONDS = 180.0
-# Hosted runners often finish only part of the query list before GitHub
-# throttles them. Starting each week further along keeps the tail from starving.
-WEEKLY_ROTATION_STEP = 8
+MAX_TOTAL_RETRY_SECONDS = 600.0
 SOURCE_ROLES = frozenset(
     {
         "configuration",
@@ -132,18 +128,6 @@ class _RetryBudget:
         self.remaining = total_seconds
         self.deferred_hosts: set[str] = set()
 
-    def cool_down(self, hostname: str) -> bool:
-        """Wait out a throttled host once more, if the shared budget allows."""
-
-        if hostname not in self.deferred_hosts:
-            return False
-        granted = self.claim(THROTTLE_COOLDOWN_SECONDS)
-        if granted is None:
-            return False
-        time.sleep(granted)
-        self.deferred_hosts.discard(hostname)
-        return True
-
     @property
     def exhausted(self) -> bool:
         return self.remaining <= 0
@@ -220,16 +204,21 @@ def _throttle_details(error: Exception | None) -> str:
     return f" ({'; '.join(details)})" if details else ""
 
 
-def rotate_queries(
-    queries: list[dict[str, Any]], *, week: int | None = None
+def query_batch(
+    queries: list[dict[str, Any]], size: int, *, day: int | None = None
 ) -> list[dict[str, Any]]:
-    """Start each week's run at a different query so partial runs add up."""
+    """Return today's share of the queries; consecutive days cover them all.
 
-    if not queries:
-        return []
-    number = int(time.time() // 604_800) if week is None else week
-    offset = number * WEEKLY_ROTATION_STEP % len(queries)
-    return queries[offset:] + queries[:offset]
+    GitHub throttles code search from hosted runners after a handful of
+    requests and may ask for a wait longer than the job. Small daily batches
+    get through where one long weekly run does not.
+    """
+
+    if size <= 0 or size >= len(queries):
+        return queries
+    number = int(time.time() // 86_400) if day is None else day
+    offset = number * size % len(queries)
+    return (queries + queries)[offset : offset + size]
 
 
 def _get_bytes(
@@ -384,7 +373,6 @@ def collect_github_code(
             "https://api.github.com/search/code"
             f"?q={quote(search_text)}&per_page={maximum}"
         )
-        retry_budget.cool_down("api.github.com")
         try:
             result = _get_json(search_url, token=token, budget=retry_budget)
             metrics["queries_completed"] += 1
@@ -397,7 +385,7 @@ def collect_github_code(
             print(
                 "Search query failed and was skipped: "
                 f"query={_safe_log_text(query_id)} "
-                f"error={_safe_log_text(str(error))}",
+                f"error={_safe_log_text(str(error), maximum=500)}",
                 file=sys.stderr,
             )
         for item in result.get("items", []):
@@ -993,7 +981,7 @@ def run_network_discovery(
     *,
     token: str | None = None,
     metrics: dict[str, Any] | None = None,
-    code_search: bool = True,
+    query_batch_size: int | None = None,
 ) -> int:
     """Run all collectors and persist newly evidenced candidates."""
 
@@ -1014,13 +1002,12 @@ def run_network_discovery(
     catalog = load_catalog(root)
     observations = []
     try:
-        if code_search:
-            observations.extend(
-                collect_github_code(
-                    rotate_queries(queries), token=github_token, metrics=metrics
-                )
-            )
-            metrics["refreshed_sources"].append("github-code")
+        if query_batch_size is not None:
+            queries = query_batch(queries, query_batch_size)
+        observations.extend(
+            collect_github_code(queries, token=github_token, metrics=metrics)
+        )
+        metrics["refreshed_sources"].append("github-code")
     except DiscoveryError as error:
         metrics["failed_sources"].append("github-code")
         print(

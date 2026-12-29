@@ -72,7 +72,7 @@ In the repository's **Settings > Secrets and variables > Actions**:
 
 3. Optionally add `LLM_REVIEW_MODEL` as a repository variable to override the
    default model.
-4. Run **Discover package repositories** manually, or wait for its weekly run.
+4. Run **Discover package repositories** manually, or wait for its daily run.
 
 Only the selected provider step receives its API secret. A missing key, API
 failure, refusal, malformed response, or failed local validation produces a

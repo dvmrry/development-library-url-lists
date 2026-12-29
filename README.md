@@ -40,7 +40,7 @@ suffix, for example `.jfrog.io`. Asterisks are never emitted.
 
 ## Automated discovery
 
-The weekly GitHub Actions job uses only Python's standard library and the
+The daily GitHub Actions job uses only Python's standard library and the
 repository's built-in `GITHUB_TOKEN`. It:
 
 1. Searches public code for package-manager settings across npm, Yarn, pnpm,
@@ -77,11 +77,12 @@ workflow into an SSRF primitive.
 GitHub code search throttles routinely, so a rate-limited or transient request
 is retried with the server's `Retry-After` or rate-limit reset interval under a whole-run wait
 budget, and a query that still cannot complete is skipped with a warning rather
-than discarding the evidence every other query gathered. When GitHub keeps
-refusing, the run cools down and carries on with the next query, and each
-week's run starts further along the query list, so queries that miss out one
-week run early in a later one. Deterministic
-rejections such as a malformed query are never retried. A run in which every
+than discarding the evidence every other query gathered. GitHub often
+refuses code search from hosted runners after a handful of requests, so each
+daily run covers eight queries and the full list takes about a week. An
+optional `DISCOVERY_GITHUB_TOKEN` repository secret, holding a read-only token
+for public repositories, makes the search use that token's own quota.
+Deterministic rejections such as a malformed query are never retried. A run in which every
 query fails raises instead of reporting an empty result, so a total outage
 cannot be mistaken for a clean run that found nothing. Independent published
 sources can still complete during a GitHub outage. The Actions summary labels
@@ -214,6 +215,8 @@ To exercise the network collectors:
 ~~~console
 GITHUB_TOKEN=... python scripts/update.py --network
 ~~~
+
+Without `--query-batch`, this runs every search at once.
 
 On PowerShell:
 

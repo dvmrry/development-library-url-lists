@@ -1,17 +1,23 @@
 from __future__ import annotations
 
+import io
 import socket
 import sys
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from url_lists import discovery
 from url_lists.catalog import load_catalog
-from url_lists.discovery import _RetryBudget, _is_covered, rotate_queries
+from url_lists.discovery import (
+    DiscoveryError,
+    _get_bytes,
+    _is_covered,
+    query_batch,
+)
 from url_lists.extractors import extract_registry_urls
 from url_lists.host_check import _resolves, find_unresolvable
 from url_lists.mirror_promotion import has_dedicated_name, promotable_mirrors
@@ -243,25 +249,34 @@ class HostCheckTests(unittest.TestCase):
                 self.assertIs(_resolves("host.vendor.net"), expected)
 
 
-class ThrottleRecoveryTests(unittest.TestCase):
-    def test_rotation_reaches_every_query_and_keeps_order(self) -> None:
-        queries = [{"id": str(number)} for number in range(20)]
-        first = [rotate_queries(queries, week=week)[0]["id"] for week in range(3)]
-        self.assertEqual(first, ["0", "8", "16"])
-        rotated = rotate_queries(queries, week=1)
-        self.assertEqual(sorted(map(str, rotated)), sorted(map(str, queries)))
-        self.assertEqual(rotate_queries([], week=1), [])
+class QueryBatchTests(unittest.TestCase):
+    def test_consecutive_days_cover_every_query(self) -> None:
+        queries = [{"id": str(number)} for number in range(58)]
+        days = [query_batch(queries, 8, day=day) for day in range(100, 108)]
+        self.assertTrue(all(len(batch) == 8 for batch in days))
+        self.assertEqual(
+            {query["id"] for batch in days for query in batch},
+            {query["id"] for query in queries},
+        )
 
-    def test_cooldown_reopens_a_throttled_host_within_the_budget(self) -> None:
-        budget = _RetryBudget(discovery.THROTTLE_COOLDOWN_SECONDS + 1)
-        with patch("url_lists.discovery.time.sleep") as sleep:
-            self.assertFalse(budget.cool_down("api.github.com"))
-            budget.deferred_hosts.add("api.github.com")
-            self.assertTrue(budget.cool_down("api.github.com"))
-            self.assertNotIn("api.github.com", budget.deferred_hosts)
-            budget.deferred_hosts.add("api.github.com")
-            self.assertFalse(budget.cool_down("api.github.com"))
-        sleep.assert_called_once_with(discovery.THROTTLE_COOLDOWN_SECONDS)
+    def test_oversized_or_disabled_batches_run_everything(self) -> None:
+        queries = [{"id": "a"}, {"id": "b"}]
+        self.assertEqual(query_batch(queries, 5), queries)
+        self.assertEqual(query_batch(queries, 0), queries)
+
+    def test_throttled_batch_reports_githubs_reason(self) -> None:
+        error = HTTPError(
+            "https://api.github.com/search/code",
+            429,
+            "Too Many Requests",
+            {"Retry-After": "736", "x-ratelimit-resource": "code_search"},
+            io.BytesIO(b'{"message": "secondary rate limit"}'),
+        )
+        with patch("url_lists.discovery._OPENER.open", side_effect=error):
+            with self.assertRaisesRegex(
+                DiscoveryError, "retry-after=736.*code_search.*secondary rate limit"
+            ):
+                _get_bytes(error.url)
 
 
 class CuratedScopeTests(unittest.TestCase):
